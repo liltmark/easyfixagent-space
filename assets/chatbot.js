@@ -251,3 +251,57 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+
+/* ============ Conversion: sticky mobile CTA + CTA analytics (2026-12-16) ============ */
+(function () {
+  'use strict';
+  function track(name, label) {
+    try {
+      if (window.gtag) window.gtag('event', name, { event_category: 'conversion', event_label: label, page_path: location.pathname });
+      else if (window.dataLayer) window.dataLayer.push({ event: name, event_label: label, page_path: location.pathname });
+    } catch (e) {}
+  }
+  function init() {
+    /* Track every conversion click site-wide (tool, contact, email, studio) */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('easyfixagent.streamlit.app') !== -1) track('tool_open', 'streamlit:' + location.pathname);
+      else if (href.indexOf('/tool.html') !== -1) track('cta_click', 'tool:' + location.pathname);
+      else if (href.indexOf('mailto:') === 0) track('cta_click', 'email:' + location.pathname);
+      else if (href.indexOf('/contact.html') !== -1) track('cta_click', 'contact:' + location.pathname);
+      else if (href.indexOf('/video-studio.html') !== -1) track('cta_click', 'video_studio:' + location.pathname);
+      else if (href.indexOf('/studio.html') !== -1) track('cta_click', 'services_studio:' + location.pathname);
+    }, true);
+
+    /* Sticky mobile CTA — not on the tool/login pages themselves */
+    var path = location.pathname;
+    if (/\/(tool|login|account)\.html$/.test(path)) return;
+    if (document.querySelector('.ef-sticky-cta')) return;
+    var style = document.createElement('style');
+    style.textContent =
+      '.ef-sticky-cta{display:none}' +
+      '@media (max-width:760px){' +
+      '.ef-sticky-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:990;' +
+      'background:#fff;border-top:1px solid #e3eaf3;padding:10px 14px calc(10px + env(safe-area-inset-bottom));' +
+      'box-shadow:0 -6px 18px rgba(16,28,44,.08)}' +
+      '.ef-sticky-cta a{flex:1;text-align:center;font-weight:800;font-size:15px;line-height:1.2;' +
+      'padding:13px 10px;border-radius:12px;text-decoration:none}' +
+      '.ef-sticky-cta .ef-sc-primary{background:#1d6fe0;color:#fff}' +
+      '.ef-sticky-cta .ef-sc-ghost{background:#e9f1fd;color:#175cb8}' +
+      'body{padding-bottom:72px}' +
+      '.ef-chat-fab{bottom:88px !important}' +
+      '.ef-chat-panel{bottom:160px !important}' +
+      '}';
+    document.head.appendChild(style);
+    var bar = document.createElement('div');
+    bar.className = 'ef-sticky-cta';
+    bar.innerHTML = '<a class="ef-sc-primary" href="/tool.html">Try the Free AI Tool</a>' +
+                    '<a class="ef-sc-ghost" href="/contact.html">Contact Us</a>';
+    document.body.appendChild(bar);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
