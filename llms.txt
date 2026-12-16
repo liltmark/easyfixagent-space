@@ -1,0 +1,17 @@
+# EasyFix Agent
+
+> Practical guides, honest reviews and hands-on tips for free AI tools, written for real people.
+
+## Main pages
+- [Home](https://easyfixagent.space/): Free AI tools, reviews and tips
+- [Blog](https://easyfixagent.space/blog.html): All articles
+- [AI Tools](https://easyfixagent.space/categories/ai-tools.html): AI tool guides
+- [AI Video](https://easyfixagent.space/categories/ai-video.html): AI video guides
+- [AI Chatbots](https://easyfixagent.space/categories/ai-chatbots.html): AI chatbot guides
+- [AI Image](https://easyfixagent.space/categories/ai-image.html): AI image guides
+- [AI Writing](https://easyfixagent.space/categories/ai-writing.html): AI writing guides
+- [About](https://easyfixagent.space/about.html): About EasyFix Agent
+- [Contact](https://easyfixagent.space/contact.html): Contact
+
+## Contact
+- Email: info@easyfixagent.space
