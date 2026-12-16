@@ -10,6 +10,15 @@
 - [AI Chatbots](https://easyfixagent.space/categories/ai-chatbots.html): AI chatbot guides
 - [AI Image](https://easyfixagent.space/categories/ai-image.html): AI image guides
 - [AI Writing](https://easyfixagent.space/categories/ai-writing.html): AI writing guides
+- [AI Music](https://easyfixagent.space/categories/ai-music.html): AI music guides
+- [AI Photo](https://easyfixagent.space/categories/ai-photo.html): AI photo editing guides
+- [AI Coding](https://easyfixagent.space/categories/ai-coding.html): AI coding guides
+- [AI Voice](https://easyfixagent.space/categories/ai-voice.html): AI voice guides
+- [AI Productivity](https://easyfixagent.space/categories/ai-productivity.html): AI productivity guides
+- [Prompt Engineering](https://easyfixagent.space/categories/prompt-engineering.html): Prompt guides
+- [Free AI Tool](https://easyfixagent.space/tool.html): Free AI assistant for home-service businesses
+- [Search](https://easyfixagent.space/search.html): Search all guides
+- [Disclaimer](https://easyfixagent.space/disclaimer.html): General information only, verify before relying
 - [About](https://easyfixagent.space/about.html): About EasyFix Agent
 - [Contact](https://easyfixagent.space/contact.html): Contact
 
