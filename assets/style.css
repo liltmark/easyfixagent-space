@@ -368,3 +368,23 @@ h1, h2, .p5-step h3, .p5-feature-card h3 { font-family: "Sora", "Inter", system-
 .p5-step h3 { margin: 14px 0 8px; font-size: 1.12rem; }
 .p5-step p { color: var(--body); line-height: 1.65; font-size: .96rem; margin: 0; }
 @media (max-width: 920px) { .p5-hero { padding: 56px 18px 48px; } .p5-steps { grid-template-columns: 1fr; } }
+
+/* --- 2026-12-19 fixes: menu wrap/mobile, pagination --- */
+html,body{overflow-x:hidden}
+img,video{max-width:100%}
+.nav{flex-wrap:wrap;row-gap:8px}
+.brand{flex-shrink:0}
+nav.links{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px}
+.pagination{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:34px 0 10px}
+.pagination button{font:inherit;font-weight:700;font-size:.95rem;min-width:42px;padding:9px 13px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--body);cursor:pointer}
+.pagination button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pagination button:disabled{opacity:.45;cursor:default}
+.page-status{text-align:center;color:var(--muted);font-size:.92rem;margin:0 0 26px}
+@media (max-width:860px){
+  .nav{padding:12px 16px}
+  nav.links{width:100%;order:2;column-gap:16px}
+  nav.links a{margin-left:0;font-size:14px;padding:4px 0}
+  .brand{font-size:20px}
+  .hero h1{font-size:32px}
+  .container,.narrow{padding:0 16px}
+}

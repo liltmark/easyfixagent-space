@@ -11,7 +11,7 @@
   var WAN_NEG = "色调艳丽, 过曝, 静态, 细节模糊不清, 字幕, 风格, 作品, 画作, 画面, 静止, 整体发灰, 最差质量, 低质量, JPEG压缩残留, 丑陋的, 残缺的, 多余的手指, 画得不好的手部, 画得不好的脸部, 畸形的, 毁容的, 形态畸形的肢体, 手指融合, 静止不动的画面, 杂乱的背景, 三条腿, 背景人很多, 倒着走";
 
   function $(id) { return document.getElementById(id); }
-  function hfToken() { var el = $("hfToken"); return el ? el.value.trim() : ""; }
+  function hfToken() { return ""; } /* visitors are never asked for a token */
   function authHeaders(h) { var t = hfToken(); if (t) h["Authorization"] = "Bearer " + t; return h; }
   function sessionHash() {
     var s = "";
@@ -275,17 +275,4 @@
       $("t2vPrompt").focus();
     });
   }
-  /* ---------- Hugging Face token (visitor's own, browser-only) ---------- */
-  var tokEl = $("hfToken");
-  if (tokEl) {
-    try { tokEl.value = localStorage.getItem("efa_hf_token") || ""; } catch (e) {}
-    var updTok = function () {
-      try { localStorage.setItem("efa_hf_token", tokEl.value.trim()); } catch (e) {}
-      var st = $("tokenState");
-      if (st) st.textContent = tokEl.value.trim() ? "✓ Token saved in this browser — your own allowance will be used." : "";
-    };
-    tokEl.addEventListener("change", updTok);
-    tokEl.addEventListener("input", updTok);
-    updTok();
-  }
-})();
+  })();
