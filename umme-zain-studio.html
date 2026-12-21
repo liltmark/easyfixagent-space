@@ -32,6 +32,28 @@
 .uz a.btn{display:inline-block;background:#b91c1c;color:#fff;border-radius:10px;padding:12px 18px;text-decoration:none;margin:4px 4px 4px 0}
 .uz a.btn.fb{background:#1d4ed8}
 </style>
+<script>
+window.__uzDeferred=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__uzDeferred=e;});
+window.uzInstall=function(){
+  var help=document.getElementById("installHelp");
+  var btn=document.getElementById("installBtn");
+  if(help){help.style.display="block";}
+  if(btn){btn.textContent="👇 Neeche Tareeqa Parho";}
+  if(help&&help.scrollIntoView){try{help.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){help.scrollIntoView();}}
+  var d=window.__uzDeferred;
+  if(d){
+    window.__uzDeferred=null;
+    try{
+      var r=d.prompt();
+      if(r&&r.catch){r.catch(function(){});}
+      if(d.userChoice&&d.userChoice.then){d.userChoice.then(function(c){
+        if(c&&c.outcome==="accepted"&&btn){btn.textContent="✅ App Install Ho Gayi";}
+      }).catch(function(){});}
+    }catch(e){}
+  }
+};
+</script>
 </head>
 <body>
 <header class="site"><div class="nav"><a class="brand" href="/"><span class="logo-mark">⚡</span>EasyFix<span>Agent</span></a><nav class="links"><a href="/">Home</a><a href="/blog.html">Blog</a><a href="/tool.html">Free AI Tool</a><a href="/video-studio.html">🎬 Video Studio</a><a href="/business-management.html">Business Management</a><a href="/software.html">Our Software</a></nav></div></header>
@@ -42,8 +64,16 @@
 <section class="card" style="text-align:center">
 <h2>📱 App Install Karo</h2>
 <p class="small">Studio ko mobile ki home screen par app ki tarah laga lo, phir ek tap se khul jayega.</p>
-<button id="installBtn" style="font-size:1.1rem;padding:14px 26px">📲 App Install Karo</button>
-<p id="installHelp" class="small" style="display:none;text-align:left">Agar install wala box na aaye to: Chrome ke upar walay <b>⋮ menu</b> par tap karo → <b>Add to Home screen</b> (ya <b>Install app</b>) chuno → <b>Add / Install</b> daba do. App home screen par aa jayegi.</p>
+<button type="button" id="installBtn" onclick="uzInstall()" style="font-size:1.15rem;padding:16px 28px;min-height:56px;min-width:260px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(15,118,110,.3);position:relative;z-index:2;pointer-events:auto">📲 App Install Karo</button>
+<div id="installHelp" style="display:none;text-align:left;background:#fffbeb;border:2px solid #f59e0b;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1.05rem;line-height:1.7">
+<b>📲 Install karne ka tareeqa:</b><br>
+1️⃣ Agar upar install wala box aaye to us mein <b>Install</b> daba do.<br>
+2️⃣ Box na aaye to browser ke upar walay <b>⋮ menu</b> par tap karo.<br>
+3️⃣ <b>Install app</b> ya <b>Add to Home screen</b> chuno.<br>
+4️⃣ <b>Install / Add</b> daba do — app home screen par aa jayegi.<br>
+<span style="color:#92400e">Agar menu mein ye option na mile to ye page <b>Chrome</b> browser mein kholo, phir yehi steps karo.</span>
+</div>
+<noscript><div style="text-align:left;background:#fffbeb;border:2px solid #f59e0b;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1.05rem;line-height:1.7"><b>📲 Install:</b> Chrome ke <b>⋮ menu</b> → <b>Install app / Add to Home screen</b> → <b>Install / Add</b>.</div></noscript>
 </section>
 <section class="card">
 <h2>1. Apne Accounts Connect Karo</h2>
@@ -151,14 +181,9 @@ $("pack").scrollIntoView({behavior:"smooth"});
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("/umme-zain-sw.js",{scope:"/umme-zain-studio.html"}).catch(function(){});
   }
-  var deferred=null,btn=document.getElementById("installBtn"),help=document.getElementById("installHelp");
-  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
-  window.addEventListener("appinstalled",function(){btn.textContent="✅ App Install Ho Gayi";deferred=null;});
-  if(window.matchMedia("(display-mode: standalone)").matches){btn.textContent="✅ App Install Ho Gayi";}
-  btn.addEventListener("click",function(){
-    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
-    else{help.style.display="block";help.scrollIntoView({behavior:"smooth",block:"center"});}
-  });
+  var btn=document.getElementById("installBtn");
+  window.addEventListener("appinstalled",function(){if(btn){btn.textContent="✅ App Install Ho Gayi";}window.__uzDeferred=null;});
+  if(window.matchMedia("(display-mode: standalone)").matches&&btn){btn.textContent="✅ App Install Ho Gayi";}
 })();
 </script>
 </body>
