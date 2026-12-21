@@ -7,6 +7,12 @@
 <meta name="description" content="Umme Zain Studio: roz Islam ki history par video ka script, scenes, thumbnail, title aur description tayyar karo, YouTube aur Facebook par upload karo.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://easyfixagent.space/umme-zain-studio.html">
+<link rel="manifest" href="/umme-zain-manifest.json">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Umme Zain Studio">
+<link rel="apple-touch-icon" href="/umme-zain-apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
@@ -33,6 +39,12 @@
 <h1>🌙 Umme Zain Studio</h1>
 <p>Assalam-o-Alaikum! Yahan roz Islam ki history par video tayyar hogi — script, scenes, thumbnail, title aur description. Phir video apne YouTube aur Facebook par upload kar dein. Koi password yahan nahi manga jata.</p>
 
+<section class="card" style="text-align:center">
+<h2>📱 App Install Karo</h2>
+<p class="small">Studio ko mobile ki home screen par app ki tarah laga lo, phir ek tap se khul jayega.</p>
+<button id="installBtn" style="font-size:1.1rem;padding:14px 26px">📲 App Install Karo</button>
+<p id="installHelp" class="small" style="display:none;text-align:left">Agar install wala box na aaye to: Chrome ke upar walay <b>⋮ menu</b> par tap karo → <b>Add to Home screen</b> (ya <b>Install app</b>) chuno → <b>Add / Install</b> daba do. App home screen par aa jayegi.</p>
+</section>
 <section class="card">
 <h2>1. Apne Accounts Connect Karo</h2>
 <p class="small">Apne phone par YouTube aur Facebook mein login rakhein. Yahan sirf apne channel aur page ka link save karein.</p>
@@ -133,6 +145,21 @@ Array.prototype.forEach.call($("pack").querySelectorAll("[data-copy]"),function(
 uploadQ.unshift({title:title,yt:false,fb:false});save("uz_uploadq",uploadQ);drawQueue();
 $("pack").scrollIntoView({behavior:"smooth"});
 };
+</script>
+<script>
+(function(){
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("/umme-zain-sw.js",{scope:"/umme-zain-studio.html"}).catch(function(){});
+  }
+  var deferred=null,btn=document.getElementById("installBtn"),help=document.getElementById("installHelp");
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
+  window.addEventListener("appinstalled",function(){btn.textContent="✅ App Install Ho Gayi";deferred=null;});
+  if(window.matchMedia("(display-mode: standalone)").matches){btn.textContent="✅ App Install Ho Gayi";}
+  btn.addEventListener("click",function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
+    else{help.style.display="block";help.scrollIntoView({behavior:"smooth",block:"center"});}
+  });
+})();
 </script>
 </body>
 </html>
