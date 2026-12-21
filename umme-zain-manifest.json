@@ -1,0 +1,32 @@
+{
+  "name": "Umme Zain Studio",
+  "short_name": "Umme Zain",
+  "description": "Roz Islam ki history par video tayyar karo \u2014 script, thumbnail, title, description.",
+  "start_url": "/umme-zain-studio.html",
+  "scope": "/umme-zain-studio.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0f766e",
+  "background_color": "#064e3b",
+  "lang": "ur",
+  "icons": [
+    {
+      "src": "/umme-zain-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/umme-zain-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/umme-zain-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
