@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umme Zain Studio — Islamic History Video Studio | EasyFix Agent</title>
+<meta name="description" content="Umme Zain Studio: roz Islam ki history par video ka script, scenes, thumbnail, title aur description tayyar karo, YouTube aur Facebook par upload karo.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://easyfixagent.space/umme-zain-studio.html">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+.uz{max-width:860px;margin:0 auto;padding:16px}
+.uz h1{font-size:1.7rem;margin:.4em 0}
+.uz .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.uz button{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:1rem;cursor:pointer;margin:4px 4px 4px 0}
+.uz button.alt{background:#e5e7eb;color:#111}
+.uz input[type=text],.uz input[type=url]{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:1rem;box-sizing:border-box;margin:6px 0}
+.uz textarea{width:100%;min-height:110px;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:.95rem;box-sizing:border-box}
+.uz .chip{display:inline-block;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;font-size:.9rem}
+.uz .chip button{background:none;color:#b91c1c;padding:0 0 0 6px;font-size:.9rem}
+.uz .scene{border-left:4px solid #0f766e;padding:8px 12px;margin:10px 0;background:#f0fdfa;border-radius:0 10px 10px 0}
+.uz label{display:block;margin:8px 0;font-size:1rem}
+.uz canvas{max-width:100%;border-radius:10px;border:1px solid #e5e7eb}
+.uz .small{color:#6b7280;font-size:.9rem}
+.uz a.btn{display:inline-block;background:#b91c1c;color:#fff;border-radius:10px;padding:12px 18px;text-decoration:none;margin:4px 4px 4px 0}
+.uz a.btn.fb{background:#1d4ed8}
+</style>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="/"><span class="logo-mark">⚡</span>EasyFix<span>Agent</span></a><nav class="links"><a href="/">Home</a><a href="/blog.html">Blog</a><a href="/tool.html">Free AI Tool</a><a href="/video-studio.html">🎬 Video Studio</a><a href="/business-management.html">Business Management</a><a href="/software.html">Our Software</a></nav></div></header>
+<main class="uz">
+<h1>🌙 Umme Zain Studio</h1>
+<p>Assalam-o-Alaikum! Yahan roz Islam ki history par video tayyar hogi — script, scenes, thumbnail, title aur description. Phir video apne YouTube aur Facebook par upload kar dein. Koi password yahan nahi manga jata.</p>
+
+<section class="card">
+<h2>1. Apne Accounts Connect Karo</h2>
+<p class="small">Apne phone par YouTube aur Facebook mein login rakhein. Yahan sirf apne channel aur page ka link save karein.</p>
+<label>YouTube channel link <input type="url" id="ytLink" placeholder="https://youtube.com/@..."></label>
+<label>Facebook page link <input type="url" id="fbLink" placeholder="https://facebook.com/..."></label>
+<button id="saveLinks">Link Save Karo</button>
+<p class="small" id="linkMsg"></p>
+</section>
+
+<section class="card">
+<h2>2. Topic Queue</h2>
+<p class="small">Jo topic pehle banana hai wo yahan jodein. Khali ho to studio mashhoor topics mein se khud chun lega.</p>
+<div id="chips"></div>
+<input type="text" id="topicInput" placeholder="Apna topic likhein, maslan: Hazrat Bilal (RA)">
+<button id="addTopic">Topic Jodo</button>
+</section>
+
+<section class="card">
+<h2>3. Aaj Ki Video Banao</h2>
+<button id="makeBtn">🎬 Aaj Ki Video Banao</button>
+<div id="pack"></div>
+</section>
+
+<section class="card">
+<h2>4. Upload Queue</h2>
+<div id="queue"><p class="small">Abhi koi video tayyar nahi. Pehle "Aaj Ki Video Banao" dabayein.</p></div>
+<p>
+<a class="btn" href="https://www.youtube.com/upload" target="_blank" rel="noopener">▶ YouTube Par Upload</a>
+<a class="btn fb" href="https://www.facebook.com/" target="_blank" rel="noopener">f Facebook Par Upload</a>
+</p>
+<p class="small">Video file apne phone se select karein, title aur description yahan se copy kar ke paste kar dein.</p>
+</section>
+</main>
+<footer class="site"><div class="nav"><span>EasyFix Agent — Umme Zain Studio</span></div></footer>
+<script>
+var TOPICS=[
+{t:"Hazrat Abu Bakr Siddique (RA) — Sachai Aur Wafa Ki Misaal",f:"Hazrat Abu Bakr (RA) Islam qabool karne walon mein sab se pehle mardon mein se thay. Hijrat ke safar mein wo Nabi Kareem ﷺ ke saathi thay, aur Ghar-e-Soor ka waqia unki wafa ki mashhoor misaal hai. Nabi Kareem ﷺ ke wisal ke baad wo pehle Khalifa bane aur mushkil waqt mein ummat ko sambhala."},
+{t:"Hazrat Umar Farooq (RA) — Insaaf Ka Naam",f:"Hazrat Umar (RA) dusre Khalifa thay. Unke daur mein adalati nizam mazboot hua, Bait-ul-Maal ka nizam bana aur shehron mein qazi muqarrar hue. Unka insaaf aaj bhi duniya bhar mein misaal ke tor par yaad kiya jata hai."},
+{t:"Hazrat Usman Ghani (RA) — Quran Ki Hifazat",f:"Hazrat Usman (RA) teesre Khalifa thay. Unke daur mein Quran-e-Pak ki mustanad copies tayyar kar ke mukhtalif shehron mein bheji gayein, taake qirat mein ikhtilaf na ho. Isi liye unhein Jami-ul-Quran kaha jata hai."},
+{t:"Hazrat Ali (RA) — Ilm Aur Bahaduri",f:"Hazrat Ali (RA) chauthe Khalifa thay, Nabi Kareem ﷺ ke chacha-zad bhai aur damad. Wo apne ilm, hikmat aur bahaduri ke liye mashhoor thay. Ghazwa-e-Khaibar mein unki bahaduri tareekh ka roshan bab hai."},
+{t:"Hazrat Bilal (RA) — Pehle Muazzin",f:"Hazrat Bilal (RA) Islam ke pehle muazzin thay. Makkah mein sakht takleefon ke bawajood wo apne imaan par qaim rahe. Masjid-e-Nabwi mein pehli azaan unhi ki awaaz se goonji."},
+{t:"Hazrat Khadija (RA) — Pehli Imaan Lanay Wali",f:"Hazrat Khadija (RA) Nabi Kareem ﷺ ki pehli zauja thein aur sab se pehle imaan lanay walon mein se thein. Mushkil tareen waqt mein unhone apna maal aur saath Nabi Kareem ﷺ ke liye waqf kar diya."},
+{t:"Salahuddin Ayyubi — Bait-ul-Muqaddas Ki Fatah",f:"Salahuddin Ayyubi ne 1187 eisvi mein Bait-ul-Muqaddas ko azaad karaya. Unki fatah ke baad shehar ke bashindon ke saath narmi aur insaaf ka sulook tareekh mein mashhoor hai."},
+{t:"Andalus — Jab Muslim Spain Ilm Ka Markaz Tha",f:"Muslim Andalus mein Cordoba duniya ke bare shehron mein se tha. Wahan libraries, hospitals aur universities thein, aur wahan ke ulama ne tib, falakiyat aur riyazi mein numaya kaam kiya."},
+{t:"Baghdad Ka Bait-ul-Hikmah — Ilm Ka Ghar",f:"Abbasi daur mein Baghdad ka Bait-ul-Hikmah tarjume aur tehqeeq ka bara markaz tha. Duniya bhar ki kitabein Arabi mein tarjuma huin aur phir wahan se ilm aage barha."},
+{t:"Ibn-e-Sina — Tib Ka Imam",f:"Ibn-e-Sina ki kitab Al-Qanun fit-Tibb sadiyon tak Europe ki universities mein parhai jati rahi. Unhone tib ke saath falsafa aur science mein bhi gehra kaam kiya."},
+{t:"Hijrat-e-Madinah — Ek Naye Daur Ki Shuruaat",f:"Hijrat ke baad Madinah mein pehli Islami riyasat ki bunyad pari. Masjid-e-Nabwi tameer hui, muhajireen aur ansar ke darmiyan bhai chara qaim hua, aur Meesaq-e-Madinah likha gaya."},
+{t:"Ghazwa-e-Badr — Haq Ki Pehli Bari Fatah",f:"2 Hijri mein Badr ke maidan mein chhoti si jamaat ne sabr aur imaan ke saath bari fatah hasil ki. Ye waqia Quran-e-Pak mein bhi zikr hai aur sabr ki azeem misaal hai."}
+];
+function $(id){return document.getElementById(id)}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var links=load("uz_links",{});$("ytLink").value=links.yt||"";$("fbLink").value=links.fb||"";
+$("saveLinks").onclick=function(){save("uz_links",{yt:$("ytLink").value.trim(),fb:$("fbLink").value.trim()});$("linkMsg").textContent="✅ Link save ho gaye."};
+var queueTopics=load("uz_topics",[]);
+function drawChips(){$("chips").innerHTML=queueTopics.map(function(t,i){return '<span class="chip">'+esc(t)+'<button data-i="'+i+'" aria-label="hatao">✕</button></span>'}).join("");
+Array.prototype.forEach.call($("chips").querySelectorAll("button"),function(b){b.onclick=function(){queueTopics.splice(+b.dataset.i,1);save("uz_topics",queueTopics);drawChips()}})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("addTopic").onclick=function(){var v=$("topicInput").value.trim();if(!v)return;queueTopics.push(v);save("uz_topics",queueTopics);$("topicInput").value="";drawChips()};
+drawChips();
+var uploadQ=load("uz_uploadq",[]);
+function drawQueue(){if(!uploadQ.length){$("queue").innerHTML='<p class="small">Abhi koi video tayyar nahi. Pehle "Aaj Ki Video Banao" dabayein.</p>';return}
+$("queue").innerHTML=uploadQ.map(function(q,i){return '<div class="scene"><strong>'+esc(q.title)+'</strong><br><label><input type="checkbox" data-i="'+i+'" data-p="yt" '+(q.yt?"checked":"")+'> YouTube par upload ho gayi</label><label><input type="checkbox" data-i="'+i+'" data-p="fb" '+(q.fb?"checked":"")+'> Facebook par upload ho gayi</label></div>'}).join("");
+Array.prototype.forEach.call($("queue").querySelectorAll("input[type=checkbox]"),function(c){c.onchange=function(){uploadQ[+c.dataset.i][c.dataset.p]=c.checked;save("uz_uploadq",uploadQ)}})}
+drawQueue();
+function scenesFor(topic){var base=topic.f||("Aaj ki video ka topic hai: "+topic.t+". Is video mein hum is mauzu ki tareekh, ahem waqiat aur is se milne wala sabaq asaan alfaaz mein samjhenge.");
+return["Assalam-o-Alaikum nazreen! Aaj ki video mein hum baat karenge: "+topic.t+".",
+base,
+"Is waqiye se humein sabaq milta hai ke imaan, sabr aur insaaf hi asal kamyabi hai. Allah humein in buzurgon ke naqsh-e-qadam par chalne ki taufeeq de. Ameen.",
+"Agar video pasand aaye to like aur share karein, aur channel ko subscribe karein taake roz ki Islamic history video aap tak pohanchti rahe. Jazakumullah khairan!"]}
+$("makeBtn").onclick=function(){
+var topic;
+if(queueTopics.length){var name=queueTopics.shift();save("uz_topics",queueTopics);drawChips();topic=TOPICS.filter(function(x){return x.t.toLowerCase().indexOf(name.toLowerCase().slice(0,12))>-1})[0]||{t:name};}
+else{var day=Math.floor(Date.now()/86400000);topic=TOPICS[day%TOPICS.length];}
+var scenes=scenesFor(topic);
+var title=topic.t+" | Islamic History";
+var desc=topic.t+"\n\n"+(topic.f||"Islam ki tareekh ka ek roshan bab, asaan alfaaz mein.")+"\n\nRoz Islamic history ki video ke liye channel subscribe karein.\n#IslamicHistory #Seerat #Islam";
+var tags="islamic history, seerat, islam, muslim history, "+topic.t.split("—")[0].trim().toLowerCase();
+var fb="🌙 "+topic.t+"\n\n"+(topic.f||"")+"\n\nPoori video dekhein aur share karein. #IslamicHistory";
+var html='<h3>'+esc(title)+'</h3>';
+html+='<canvas id="thumb" width="1280" height="720"></canvas><br><button class="alt" id="dlThumb">Thumbnail Download Karo</button>';
+scenes.forEach(function(s,i){html+='<div class="scene"><strong>Scene '+(i+1)+'</strong><br>'+esc(s)+'</div>'});
+html+='<label>Title <textarea id="fTitle">'+esc(title)+'</textarea></label><button class="alt" data-copy="fTitle">Title Copy Karo</button>';
+html+='<label>Description <textarea id="fDesc">'+esc(desc)+'</textarea></label><button class="alt" data-copy="fDesc">Description Copy Karo</button>';
+html+='<label>Tags <textarea id="fTags">'+esc(tags)+'</textarea></label><button class="alt" data-copy="fTags">Tags Copy Karo</button>';
+html+='<label>Facebook Caption <textarea id="fFb">'+esc(fb)+'</textarea></label><button class="alt" data-copy="fFb">Caption Copy Karo</button>';
+$("pack").innerHTML=html;
+var cv=$("thumb"),ctx=cv.getContext("2d");
+var g=ctx.createLinearGradient(0,0,1280,720);g.addColorStop(0,"#064e3b");g.addColorStop(1,"#0f766e");ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
+ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(1120,140,70,0,7);ctx.fill();ctx.fillStyle="#0b5e52";ctx.beginPath();ctx.arc(1150,120,62,0,7);ctx.fill();
+ctx.fillStyle="#ffffff";ctx.font="bold 64px sans-serif";ctx.textAlign="center";
+var words=topic.t.split(" "),lines=[],line="";
+words.forEach(function(w){if((line+" "+w).length>26){lines.push(line);line=w}else line=line?line+" "+w:w});lines.push(line);
+lines.slice(0,5).forEach(function(l,i){ctx.fillText(l,640,300+i*80)});
+ctx.font="36px sans-serif";ctx.fillStyle="#fde68a";ctx.fillText("Islamic History — Umme Zain Studio",640,660);
+$("dlThumb").onclick=function(){var a=document.createElement("a");a.download="thumbnail.png";a.href=cv.toDataURL("image/png");a.click()};
+Array.prototype.forEach.call($("pack").querySelectorAll("[data-copy]"),function(b){b.onclick=function(){var el=$(b.dataset.copy);el.select();if(navigator.clipboard)navigator.clipboard.writeText(el.value);else document.execCommand("copy");b.textContent="✅ Copy Ho Gaya"}});
+uploadQ.unshift({title:title,yt:false,fb:false});save("uz_uploadq",uploadQ);drawQueue();
+$("pack").scrollIntoView({behavior:"smooth"});
+};
+</script>
+</body>
+</html>
