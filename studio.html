@@ -20,8 +20,8 @@ canvas{max-width:100%;border-radius:12px;background:#111}
 .badge{display:inline-block;background:#334155;border-radius:20px;padding:2px 10px;font-size:12px;margin-right:6px}
 </style></head><body><main>
 <h1>EasyFix Agent Studio</h1>
-<p class="sub">Roz ka kaam, ek jagah. Category chunein, apne accounts add karein, aaj ki picture + title + description lein, publish karein.</p>
-<p><a href="job.html"><b>Job ki poori tafseel / Join the team →</b></a></p>
+<p class="sub">Your daily work in one place. Choose a category, add your accounts, take today's picture, title and description, and publish. Earnings split: 70% member, 30% ours.</p>
+<p><a href="job.html"><b>Full job details / Join the team →</b></a></p>
 
 <div class="card tabs" id="tabs"></div>
 
@@ -33,78 +33,78 @@ canvas{max-width:100%;border-radius:12px;background:#111}
 
 <div class="grid">
 <div class="card">
-<h3>Aaj ki Picture (1080 × 1080)</h3>
+<h3>Today's Picture (1080 × 1080)</h3>
 <canvas id="pic" width="1080" height="1080"></canvas>
-<p><button onclick="downloadPic()">Picture Download</button>
-<button class="ghost" onclick="newPost()">Nayi Post Banayein</button></p>
-<small>Picture yahin banti hai, koi server nahi, koi kharcha nahi.</small>
+<p><button onclick="downloadPic()">Download Picture</button>
+<button class="ghost" onclick="newPost()">Create New Post</button></p>
+<small>The picture is created here. No server and no cost.</small>
 </div>
 <div class="card">
-<h3>Aaj ka Title</h3>
+<h3>Today's Title</h3>
 <textarea id="title" rows="2"></textarea>
-<button onclick="copyText('title')">Title Copy</button>
-<h3>Aaj ki Description</h3>
+<button onclick="copyText('title')">Copy Title</button>
+<h3>Today's Description</h3>
 <textarea id="desc" rows="8"></textarea>
-<button onclick="copyText('desc')">Description Copy</button>
+<button onclick="copyText('desc')">Copy Description</button>
 <p id="copyMsg" class="ok"></p>
-<h3>Ek Click Publish</h3>
+<h3>One-Click Publish</h3>
 <p id="shareBtns"></p>
-<small>Jahan platform official share deta hai, wahan ek click publish khulta hai. YouTube, Quora, Reddit aur directories par copy karke khud lagayein — wahan bot wala kaam account band karwa sakta hai, is liye ye tareeqa mehfooz hai.</small>
+<small>Where a platform offers official sharing, one click opens the publish screen. On YouTube, Quora, Reddit and directories, copy and post it yourself. Bot posting can get an account closed, so this is the safe way.</small>
 </div>
 </div>
 
 <div class="card">
-<h3>Aaj ki Video (9:16, Voice + Music + Likhai)</h3>
+<h3>Today's Video (9:16, Voice + Music + Text)</h3>
 <canvas id="vid" width="540" height="960" style="width:270px"></canvas>
-<h4>Voice Script (English, bolne ke liye)</h4>
+<h4>Voice Script (English, ready to read aloud)</h4>
 <textarea id="voiceScript" rows="3"></textarea>
-<p><button onclick="copyText('voiceScript')">Script Copy</button>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/app"><button>Gemini Kholein — Voice Banayein</button></a></p>
-<small>Gemini mein script paste karke kahein: "Read this aloud in a clear American voice" ya voice bana kar audio download karein. Gemini ki muft had roz limited hai, is liye khaas video ki voice wahan se banayein. Local machine wali voice hum final nahi lagate, woh koi nahi sunta.</small>
-<p><label>Voice / Music audio file yahan lagayein (MP3, WAV, M4A):
+<p><button onclick="copyText('voiceScript')">Copy Script</button>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/app"><button>Open Gemini — Create Voice</button></a></p>
+<small>Paste the script in Gemini and say: "Read this aloud in a clear American voice", then download the audio. The free Gemini limit is limited each day, so use it for special videos. We do not use a local machine voice as final, nobody listens to that.</small>
+<p><label>Add your voice / music audio file here (MP3, WAV, M4A):
 <input type="file" id="audioFile" accept="audio/*" onchange="loadAudio(event)"></label></p>
 <p id="audioMsg" class="ok"></p>
-<p><button onclick="makeVideo()">Video Banayein</button>
-<a id="vidDl" style="display:none"><button>Video Download</button></a></p>
-<small id="vidMsg">Audio lagaya to video utni hi lambi banegi jitni voice hai, awaaz sath hogi. Audio na lagaya to 6 second ki music + likhai wali video banegi, music Facebook / YouTube app ke andar se trending wala lagayein, copyright ka masla nahi hoga.</small>
+<p><button onclick="makeVideo()">Create Video</button>
+<a id="vidDl" style="display:none"><button>Download Video</button></a></p>
+<small id="vidMsg">With audio, the video will be as long as the voice and will include the sound. Without audio, it will be a 6-second music and text video. Add trending music inside the Facebook or YouTube app to avoid copyright problems.</small>
 </div>
 
 <div class="card">
-<h3>Mere Accounts — <span id="accCat"></span> (zyada se zyada 20)</h3>
-<p class="sub">Har platform par apna account / channel banayein, phir us ka link yahan add kar dein. Roz aa kar bas post publish karein.</p>
-<table><thead><tr><th>#</th><th>Platform</th><th>Account banayein</th><th>Mera account link</th><th>Publish</th></tr></thead>
+<h3>My Accounts — <span id="accCat"></span> (maximum 20)</h3>
+<p class="sub">Create your own account or channel on each platform, then add its link here. Come back daily and publish the post.</p>
+<table><thead><tr><th>#</th><th>Platform</th><th>Create account</th><th>My account link</th><th>Publish</th></tr></thead>
 <tbody id="accRows"></tbody></table>
-<p><button onclick="saveAccounts()">Accounts Save Karein</button>
+<p><button onclick="saveAccounts()">Save Accounts</button>
 <button class="ghost" onclick="exportAccounts()">Backup Download</button>
-<label class="ghost" style="padding:10px 16px;border-radius:8px;background:#334155;cursor:pointer">Backup Wapas Layein <input type="file" id="imp" accept=".json" style="display:none" onchange="importAccounts(event)"></label></p>
+<label class="ghost" style="padding:10px 16px;border-radius:8px;background:#334155;cursor:pointer">Restore Backup <input type="file" id="imp" accept=".json" style="display:none" onchange="importAccounts(event)"></label></p>
 <p id="saveMsg" class="ok"></p>
-<small>Account links aap ke apne browser mein save hotay hain (server nahi hai). Browser badlein to backup file se wapas aa jayenge. Password kabhi yahan na likhein — sirf profile / channel ka link.</small>
+<small>Account links are saved in your own browser, there is no server. If you change browsers, restore them from the backup file. Never enter a password here, only your profile or channel link.</small>
 </div>
 
 <div class="card">
-<h3>Roz ka Rule</h3>
+<h3>Daily Rules</h3>
 <ul>
-<li>Roz har category mein kam se kam 1 post. Picture + title + description yahin se lein.</li>
-<li>Apna account, apni pehchan. Kisi aur ka account ya password kabhi istemal na karein.</li>
-<li>Customer aaye to foran team ko batayein. Deal, price aur payment sirf owner ki ijazat se.</li>
-<li>Advance, card ya paid lead kabhi nahi. WhatsApp par pehle message kabhi nahi.</li>
-<li>Fake review, fake lead, jhooti baat kabhi nahi.</li>
+<li>Post at least once daily in each category. Take the picture, title and description from here.</li>
+<li>Use your own account and your own identity. Never use another person's account or password.</li>
+<li>Tell the team at once when a customer replies. Deals, prices and payments need the owner's approval.</li>
+<li>Never ask for an advance, card or paid lead. Never send the first WhatsApp message.</li>
+<li>No fake reviews, fake leads or false claims, ever.</li>
 </ul>
 </div>
 </main>
 <script>
 const CATS={
-home:{name:"Home Services",desc:"USA homeowners ke liye bathroom, windows, plumbing, roofing aur baqi home services. Customers ki demand hai, aap ki post un tak pohanchayegi.",link:"https://fixproslist.com",cta:"Free quote ke liye form bharein",color:"#b45309",color2:"#0f172a",
+home:{name:"Home Services",desc:"Bathroom, windows, plumbing, roofing and other home services for USA homeowners. Customers need these services, and your post will reach them. Earnings split: 70% member, 30% ours.",link:"https://fixproslist.com",cta:"Fill the free quote form",color:"#b45309",color2:"#0f172a",
 topics:["Bathroom Remodel","Replacement Windows","Emergency Plumber","Roof Repair","Water Heater","Kitchen Remodel","Garage Door Repair","HVAC Service","House Painting","Flooring"],
-hooks:["Ghar ki marammat mein der kyun?","Purana bathroom, naya look","Thandi hawa andar, bill bahar?","Chhat tapak rahi hai?","Paani garam nahi ho raha?"],
+hooks:["Why delay your home repair?","Old bathroom, new look","Cold air in, high bills out?","Is your roof leaking?","No hot water at home?"],
 tags:"#HomeServices #BathroomRemodel #ReplacementWindows #PlumberNearMe #Roofing #FixProsList"},
-property:{name:"Property",desc:"USA mein ghar bechne walon ke liye. Seller customer aaye to deal team sambhalti hai, aap ko hissa milta hai.",link:"https://offermyplace.com",cta:"Ghar bechna hai to free offer lein",color:"#065f46",color2:"#0f172a",
+property:{name:"Property",desc:"For people selling a house in the USA. When a seller customer comes, the team handles the deal and you get your share. Earnings split: 70% member, 30% ours.",link:"https://offermyplace.com",cta:"Get a free offer for your house",color:"#065f46",color2:"#0f172a",
 topics:["Sell Your House Fast","Cash Offer for Your Home","Sell House As-Is","Inherited House","Facing Foreclosure","Relocating? Sell Fast","Fixer Upper Sale","Divorce House Sale"],
-hooks:["Ghar bechna hai, agent ki fees kyun?","Purana ghar, cash offer aaj","Marammat ke baghair ghar bechein","Jaldi shift hona hai?","Band ghar bhi bik sakta hai"],
+hooks:["Selling your house? Skip the agent fees","Old house, cash offer today","Sell your house without repairs","Need to move fast?","Even a vacant house can sell"],
 tags:"#SellMyHouse #CashOffer #WeBuyHouses #Property #OfferMyPlace"},
-chemical:{name:"Chemical",desc:"Amino acids aur chemical products ke B2B buyers. Company, quantity aur mulk likh kar inquiry bhejein.",link:"mailto:info@easyfixagent.space",cta:"Bulk inquiry ke liye mail karein",color:"#6d28d9",color2:"#0f172a",
+chemical:{name:"Chemical",desc:"B2B buyers for amino acids and chemical products. Send an inquiry with your company, quantity and country. Earnings split: 70% member, 30% ours.",link:"mailto:info@easyfixagent.space",cta:"Email us for a bulk inquiry",color:"#6d28d9",color2:"#0f172a",
 topics:["Amino Acids Bulk Supply","Agriculture Amino Acids","Feed Grade Amino Acids","Fertilizer Raw Material","Chemical Export","B2B Chemical Supply"],
-hooks:["Bulk amino acids chahiye?","Factory rate par supply","Export quality, pakki packing","B2B buyers ke liye khaas","Quantity batayein, quote lein"],
+hooks:["Need bulk amino acids?","Supply at factory rates","Export quality, secure packing","Made for B2B buyers","Tell us the quantity, get a quote"],
 tags:"#AminoAcids #ChemicalSupply #B2B #Agriculture #Export"}};
 const PLATFORMS=[
 ["YouTube","https://www.youtube.com/create_channel","copy"],
@@ -135,9 +135,9 @@ function post(){
  const c=CATS[cat],s=daySeed()+seed*97+cat.length*13;
  const topic=pick(c.topics,s),hook=pick(c.hooks,s>>2);
  const title=topic+" — "+c.cta;
- const desc=hook+"\n\n"+topic+" ke liye humari team hazir hai. "+c.cta+".\n\nLink: "+c.link+"\n\n"+c.tags;
+ const desc=hook+"\n\nOur team is ready to help with "+topic+". "+c.cta+".\n\nLink: "+c.link+"\n\n"+c.tags;
  $("title").value=title;$("desc").value=desc;
- $("voiceScript").value=topic+". "+hook+" "+c.cta.replace("ke liye form bharein","fill the free form today").replace("Ghar bechna hai to free offer lein","get your free cash offer today").replace("Bulk inquiry ke liye mail karein","send your bulk inquiry by email today")+". Link is in the description.";
+ $("voiceScript").value=topic+". "+hook+" "+c.cta+". Link is in the description.";
  drawPic(topic,hook);drawVid(topic,hook);shareBtns(title,desc);
 }
 function wrap(ctx,text,x,y,maxW,lh){const words=text.split(" ");let line="",yy=y;
@@ -170,17 +170,17 @@ function shareBtns(title,desc){const c=CATS[cat],u=encodeURIComponent(c.link),t=
  ["Telegram","https://t.me/share/url?url="+u+"&text="+t]];
  $("shareBtns").innerHTML=btns.map(b=>'<a target="_blank" rel="noopener" href="'+b[1]+'"><button>'+b[0]+' Publish</button></a>').join("");}
 function copyText(id){const el=$(id);el.select();navigator.clipboard?.writeText(el.value);
- $("copyMsg").textContent="Copy ho gaya. Ab platform par paste kar dein.";}
+ $("copyMsg").textContent="Copied. Now paste it on the platform.";}
 function downloadPic(){const a=document.createElement("a");a.download=cat+"-post-"+new Date().toISOString().slice(0,10)+".png";a.href=$("pic").toDataURL("image/png");a.click()}
 function newPost(){seed++;post()}
 let audioBuf=null,audioCtx=null;
 function loadAudio(ev){const f=ev.target.files[0];if(!f)return;
  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
  f.arrayBuffer().then(b=>audioCtx.decodeAudioData(b)).then(buf=>{audioBuf=buf;
-  $("audioMsg").textContent="Audio lag gaya: "+f.name+" ("+Math.round(buf.duration)+" second). Ab Video Banayein dabayein, awaaz sath ayegi.";})
- .catch(()=>{$("audioMsg").textContent="Ye audio file nahi parhi gayi. MP3 ya WAV lagayein.";audioBuf=null});}
+  $("audioMsg").textContent="Audio added: "+f.name+" ("+Math.round(buf.duration)+" second). Ab Create Video dabayein, awaaz sath ayegi.";})
+ .catch(()=>{$("audioMsg").textContent="This audio file could not be read. Add an MP3 or WAV file.";audioBuf=null});}
 function makeVideo(){const cv=$("vid"),topic=$("title").value.split(" — ")[0];
- if(!cv.captureStream||typeof MediaRecorder==="undefined"){$("vidMsg").textContent="Is browser mein video nahi banti. Chrome mein kholein, ya picture post karein.";return}
+ if(!cv.captureStream||typeof MediaRecorder==="undefined"){$("vidMsg").textContent="Video cannot be created in this browser. Open it in Chrome, or post the picture.";return}
  const durMs=audioBuf?Math.ceil(audioBuf.duration*1000):6000;
  const stream=cv.captureStream(30);
  if(audioBuf){const dest=audioCtx.createMediaStreamDestination();
@@ -191,7 +191,7 @@ function makeVideo(){const cv=$("vid"),topic=$("title").value.split(" — ")[0];
  const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
  rec.onstop=()=>{const blob=new Blob(chunks,{type:"video/webm"});const a=$("vidDl");
   a.href=URL.createObjectURL(blob);a.download=cat+"-video.webm";a.style.display="inline";
-  $("vidMsg").textContent=audioBuf?"Video tayyar hai, voice sath hai. Download karke Facebook / YouTube par lagayein.":"Video tayyar hai. Download karke Facebook / YouTube par lagayein, music app ke andar se trending wala chunein.";};
+  $("vidMsg").textContent=audioBuf?"Video is ready with voice. Download it and post it on Facebook or YouTube.":"Video is ready. Download it and post it on Facebook or YouTube, and choose trending music inside the app.";};
  const c=CATS[cat],x=cv.getContext("2d"),t0=performance.now();
  function frame(now){const p=Math.min(1,(now-t0)/durMs);
   const g=x.createLinearGradient(0,0,540,960);g.addColorStop(0,c.color);g.addColorStop(1,c.color2);
@@ -202,31 +202,31 @@ function makeVideo(){const cv=$("vid"),topic=$("title").value.split(" — ")[0];
   x.font="36px Arial";y=wrap(x,c.cta,40,y+80,460,46);
   x.fillStyle="#fbbf24";x.fillRect(40,880,460*p,14);
   if(p<1)requestAnimationFrame(frame);else rec.stop();}
- rec.start();requestAnimationFrame(frame);$("vidMsg").textContent="Video ban rahi hai, "+Math.round(durMs/1000)+" second ruken...";}
+ rec.start();requestAnimationFrame(frame);$("vidMsg").textContent="Creating video, please wait "+Math.round(durMs/1000)+" seconds...";}
 function accounts(){try{return JSON.parse(localStorage.getItem("efa-studio-accounts")||"{}")}catch(e){return{}}}
 function renderAccounts(){const all=accounts(),mine=all[cat]||{};
  $("accRows").innerHTML=PLATFORMS.map((p,i)=>{
   const link=mine[p[0]]||"";
-  const pub=p[2]==="share"?"Ek click share upar hai":"Copy karke lagayein";
+  const pub=p[2]==="share"?"One-click share is above":"Copy and post it";
   return "<tr><td>"+(i+1)+"</td><td><b>"+p[0]+"</b></td>"+
-  '<td><a target="_blank" rel="noopener" href="'+p[1]+'">Account banayein</a></td>'+
-  '<td><input data-plat="'+p[0]+'" placeholder="Mera profile / channel link" value="'+link.replace(/"/g,"&quot;")+'"></td>'+
-  "<td>"+pub+(link?' <a target="_blank" rel="noopener" href="'+link.replace(/"/g,"&quot;")+'">Mera account kholein</a>':"")+"</td></tr>"}).join("");}
+  '<td><a target="_blank" rel="noopener" href="'+p[1]+'">Create account</a></td>'+
+  '<td><input data-plat="'+p[0]+'" placeholder="My profile / channel link" value="'+link.replace(/"/g,"&quot;")+'"></td>'+
+  "<td>"+pub+(link?' <a target="_blank" rel="noopener" href="'+link.replace(/"/g,"&quot;")+'">Open my account</a>':"")+"</td></tr>"}).join("");}
 function saveAccounts(){const all=accounts();all[cat]=all[cat]||{};
  document.querySelectorAll("[data-plat]").forEach(inp=>{const v=inp.value.trim();if(v)all[cat][inp.dataset.plat]=v;else delete all[cat][inp.dataset.plat]});
  localStorage.setItem("efa-studio-accounts",JSON.stringify(all));
- $("saveMsg").textContent="Save ho gaya, "+Object.keys(all[cat]).length+" account "+CATS[cat].name+" mein add hain.";renderAccounts();}
+ $("saveMsg").textContent="Saved, "+Object.keys(all[cat]).length+" accounts added in "+CATS[cat].name+".";renderAccounts();}
 function exportAccounts(){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([localStorage.getItem("efa-studio-accounts")||"{}"],{type:"application/json"}));
  a.download="studio-accounts-backup.json";a.click()}
 function importAccounts(ev){const f=ev.target.files[0];if(!f)return;f.text().then(t=>{
  JSON.parse(t);localStorage.setItem("efa-studio-accounts",t);renderAccounts();
- $("saveMsg").textContent="Backup wapas aa gaya.";}).catch(()=>{$("saveMsg").textContent="Ye backup file theek nahi hai."})}
+ $("saveMsg").textContent="Backup restored.";}).catch(()=>{$("saveMsg").textContent="This backup file is not valid."})}
 function setCat(k){cat=k;seed=0;
  $("tabs").innerHTML=Object.keys(CATS).map(x=>'<button class="'+(x===k?"on":"")+'" onclick="setCat(\''+x+'\')">'+CATS[x].name+"</button>").join("");
  $("catTitle").textContent=CATS[k].name;$("catDesc").textContent=CATS[k].desc;
  $("catLink").textContent=CATS[k].link.replace("mailto:","");
- $("todayBadge").textContent="Aaj: "+new Date().toLocaleDateString("en-GB");
+ $("todayBadge").textContent="Today: "+new Date().toLocaleDateString("en-GB");
  $("accCat").textContent=CATS[k].name;post();renderAccounts();}
 setCat("home");
 </script></body></html>
