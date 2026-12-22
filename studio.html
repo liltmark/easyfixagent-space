@@ -1,232 +1,539 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EasyFix Agent Studio — Daily Posts, 3 Categories</title>
-<meta name="description" content="Team studio: Home Services, Property and Chemical. Add your accounts, get today's picture, title and description, publish in one click.">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio | EasyFix Agent</title>
+<meta name="description" content="Pick a work category. Create your accounts. Add your account links. Post one ready-made post every day.">
+<link rel="canonical" href="https://easyfixagent.space/studio.html">
 <style>
-body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
-main{max-width:1020px;margin:auto;padding:18px}
-h1{font-size:26px;margin:8px 0}.sub{color:#94a3b8}
-.card{background:#1e293b;border-radius:14px;padding:16px;margin:14px 0}
-.tabs button{background:#334155;color:#fff}
-.tabs button.on{background:#f59e0b;color:#111}
-button{background:#f59e0b;color:#111;border:0;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
-button.ghost{background:#334155;color:#e2e8f0}
-input,textarea{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box}
-table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #334155;text-align:left;vertical-align:top}
-a{color:#fbbf24}.ok{color:#86efac}.warn{color:#fca5a5}small{color:#94a3b8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-canvas{max-width:100%;border-radius:12px;background:#111}
-.badge{display:inline-block;background:#334155;border-radius:20px;padding:2px 10px;font-size:12px;margin-right:6px}
-</style></head><body><main>
-<h1>EasyFix Agent Studio</h1>
-<p class="sub">Your daily work in one place. Choose a category, add your accounts, take today's picture, title and description, and publish. Earnings split: 70% member, 30% ours.</p>
-<p><a href="job.html"><b>Full job details / Join the team →</b></a></p>
-
-<div class="card tabs" id="tabs"></div>
-
-<div class="card">
-<h2 id="catTitle"></h2>
-<p id="catDesc" class="sub"></p>
-<p><span class="badge" id="catLink"></span><span class="badge" id="todayBadge"></span></p>
-</div>
-
-<div class="grid">
-<div class="card">
-<h3>Today's Picture (1080 × 1080)</h3>
-<canvas id="pic" width="1080" height="1080"></canvas>
-<p><button onclick="downloadPic()">Download Picture</button>
-<button class="ghost" onclick="newPost()">Create New Post</button></p>
-<small>The picture is created here. No server and no cost.</small>
-</div>
-<div class="card">
-<h3>Today's Title</h3>
-<textarea id="title" rows="2"></textarea>
-<button onclick="copyText('title')">Copy Title</button>
-<h3>Today's Description</h3>
-<textarea id="desc" rows="8"></textarea>
-<button onclick="copyText('desc')">Copy Description</button>
-<p id="copyMsg" class="ok"></p>
-<h3>One-Click Publish</h3>
-<p id="shareBtns"></p>
-<small>Where a platform offers official sharing, one click opens the publish screen. On YouTube, Quora, Reddit and directories, copy and post it yourself. Bot posting can get an account closed, so this is the safe way.</small>
-</div>
-</div>
-
-<div class="card">
-<h3>Today's Video (9:16, Voice + Music + Text)</h3>
-<canvas id="vid" width="540" height="960" style="width:270px"></canvas>
-<h4>Voice Script (English, ready to read aloud)</h4>
-<textarea id="voiceScript" rows="3"></textarea>
-<p><button onclick="copyText('voiceScript')">Copy Script</button>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/app"><button>Open Gemini — Create Voice</button></a></p>
-<small>Paste the script in Gemini and say: "Read this aloud in a clear American voice", then download the audio. The free Gemini limit is limited each day, so use it for special videos. We do not use a local machine voice as final, nobody listens to that.</small>
-<p><label>Add your voice / music audio file here (MP3, WAV, M4A):
-<input type="file" id="audioFile" accept="audio/*" onchange="loadAudio(event)"></label></p>
-<p id="audioMsg" class="ok"></p>
-<p><button onclick="makeVideo()">Create Video</button>
-<a id="vidDl" style="display:none"><button>Download Video</button></a></p>
-<small id="vidMsg">With audio, the video will be as long as the voice and will include the sound. Without audio, it will be a 6-second music and text video. Add trending music inside the Facebook or YouTube app to avoid copyright problems.</small>
-</div>
-
-<div class="card">
-<h3>My Accounts — <span id="accCat"></span> (maximum 20)</h3>
-<p class="sub">Create your own account or channel on each platform, then add its link here. Come back daily and publish the post.</p>
-<table><thead><tr><th>#</th><th>Platform</th><th>Create account</th><th>My account link</th><th>Publish</th></tr></thead>
-<tbody id="accRows"></tbody></table>
-<p><button onclick="saveAccounts()">Save Accounts</button>
-<button class="ghost" onclick="exportAccounts()">Backup Download</button>
-<label class="ghost" style="padding:10px 16px;border-radius:8px;background:#334155;cursor:pointer">Restore Backup <input type="file" id="imp" accept=".json" style="display:none" onchange="importAccounts(event)"></label></p>
-<p id="saveMsg" class="ok"></p>
-<small>Account links are saved in your own browser, there is no server. If you change browsers, restore them from the backup file. Never enter a password here, only your profile or channel link.</small>
-</div>
-
-<div class="card">
-<h3>Daily Rules</h3>
-<ul>
-<li>Post at least once daily in each category. Take the picture, title and description from here.</li>
-<li>Use your own account and your own identity. Never use another person's account or password.</li>
-<li>Tell the team at once when a customer replies. Deals, prices and payments need the owner's approval.</li>
-<li>Never ask for an advance, card or paid lead. Never send the first WhatsApp message.</li>
-<li>No fake reviews, fake leads or false claims, ever.</li>
-</ul>
-</div>
-</main>
-<script>
-const CATS={
-home:{name:"Home Services",desc:"Bathroom, windows, plumbing, roofing and other home services for USA homeowners. Customers need these services, and your post will reach them. Earnings split: 70% member, 30% ours.",link:"https://fixproslist.com",cta:"Fill the free quote form",color:"#b45309",color2:"#0f172a",
-topics:["Bathroom Remodel","Replacement Windows","Emergency Plumber","Roof Repair","Water Heater","Kitchen Remodel","Garage Door Repair","HVAC Service","House Painting","Flooring"],
-hooks:["Why delay your home repair?","Old bathroom, new look","Cold air in, high bills out?","Is your roof leaking?","No hot water at home?"],
-tags:"#HomeServices #BathroomRemodel #ReplacementWindows #PlumberNearMe #Roofing #FixProsList"},
-property:{name:"Property",desc:"For people selling a house in the USA. When a seller customer comes, the team handles the deal and you get your share. Earnings split: 70% member, 30% ours.",link:"https://offermyplace.com",cta:"Get a free offer for your house",color:"#065f46",color2:"#0f172a",
-topics:["Sell Your House Fast","Cash Offer for Your Home","Sell House As-Is","Inherited House","Facing Foreclosure","Relocating? Sell Fast","Fixer Upper Sale","Divorce House Sale"],
-hooks:["Selling your house? Skip the agent fees","Old house, cash offer today","Sell your house without repairs","Need to move fast?","Even a vacant house can sell"],
-tags:"#SellMyHouse #CashOffer #WeBuyHouses #Property #OfferMyPlace"},
-chemical:{name:"Chemical",desc:"B2B buyers for amino acids and chemical products. Send an inquiry with your company, quantity and country. Earnings split: 70% member, 30% ours.",link:"mailto:info@easyfixagent.space",cta:"Email us for a bulk inquiry",color:"#6d28d9",color2:"#0f172a",
-topics:["Amino Acids Bulk Supply","Agriculture Amino Acids","Feed Grade Amino Acids","Fertilizer Raw Material","Chemical Export","B2B Chemical Supply"],
-hooks:["Need bulk amino acids?","Supply at factory rates","Export quality, secure packing","Made for B2B buyers","Tell us the quantity, get a quote"],
-tags:"#AminoAcids #ChemicalSupply #B2B #Agriculture #Export"}};
-const PLATFORMS=[
-["YouTube","https://www.youtube.com/create_channel","copy"],
-["Facebook Page","https://www.facebook.com/pages/create","share"],
-["Pinterest","https://www.pinterest.com/business/create/","share"],
-["Quora","https://www.quora.com/","copy"],
-["Reddit","https://www.reddit.com/register/","copy"],
-["Instagram","https://www.instagram.com/accounts/emailsignup/","copy"],
-["TikTok","https://www.tiktok.com/signup","copy"],
-["X (Twitter)","https://x.com/i/flow/signup","share"],
-["LinkedIn","https://www.linkedin.com/signup","share"],
-["Medium","https://medium.com/m/signin","copy"],
-["Blogger","https://www.blogger.com/","copy"],
-["WordPress","https://wordpress.com/start","copy"],
-["Google Business Profile","https://business.google.com/create","copy"],
-["Yelp for Business","https://biz.yelp.com/signup","copy"],
-["Nextdoor Business","https://business.nextdoor.com/","copy"],
-["Thumbtack Pro","https://www.thumbtack.com/pro","copy"],
-["Houzz Pro","https://www.houzz.com/pro","copy"],
-["Alignable","https://www.alignable.com/biz/signup","copy"],
-["Hotfrog","https://www.hotfrog.com/add-business","copy"],
-["Brownbook","https://www.brownbook.net/add-business/","copy"]];
-let cat="home",seed=0;
-const $=id=>document.getElementById(id);
-function daySeed(){const d=new Date();return d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate()}
-function pick(arr,n){return arr[Math.abs(n)%arr.length]}
-function post(){
- const c=CATS[cat],s=daySeed()+seed*97+cat.length*13;
- const topic=pick(c.topics,s),hook=pick(c.hooks,s>>2);
- const title=topic+" — "+c.cta;
- const desc=hook+"\n\nOur team is ready to help with "+topic+". "+c.cta+".\n\nLink: "+c.link+"\n\n"+c.tags;
- $("title").value=title;$("desc").value=desc;
- $("voiceScript").value=topic+". "+hook+" "+c.cta+". Link is in the description.";
- drawPic(topic,hook);drawVid(topic,hook);shareBtns(title,desc);
+:root{--bg:#fff;--soft:#f6f8fa;--ink:#101c2c;--body:#3d4f68;--muted:#66788f;--accent:#1d6fe0;--accent-dark:#175cb8;--accent-light:#e9f1fd;--border:#e3eaf3;--ok:#137333;--warn:#b45309;--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--body);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em;line-height:1.25}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 16px;max-width:1140px;margin:0 auto}
+.brand{font-weight:800;font-size:20px;color:var(--ink);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0}
+nav.links{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding-bottom:2px;scrollbar-width:none}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{color:var(--body);font-weight:600;font-size:14.5px}
+nav.links a.on{color:var(--accent-dark)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 56px}
+.hero{background:var(--soft);border-bottom:1px solid var(--border);padding:34px 16px 28px;text-align:center;margin:0 -16px 26px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#fff;border:1px solid var(--border);padding:6px 14px;border-radius:999px;color:var(--accent-dark);margin-bottom:14px}
+.hero h1{font-size:32px;margin-bottom:10px}
+.hero h1 .grad{color:var(--accent)}
+.hero p{max-width:620px;margin:0 auto 18px}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:11px 20px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--ink);cursor:pointer;font-family:inherit;text-align:center}
+.btn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent-dark)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);color:#fff}
+.btn-small{padding:8px 14px;font-size:14px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+section{margin:34px 0}
+section>h2{font-size:24px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:16px;max-width:700px}
+.steps{display:grid;gap:12px}
+.step{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.step b{color:var(--ink);display:block;margin-bottom:4px}
+.step .num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent-light);color:var(--accent-dark);font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0 6px}
+.tab{padding:12px 6px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-weight:800;color:var(--body);cursor:pointer;font-family:inherit;font-size:14.5px;line-height:1.3}
+.tab small{display:block;font-weight:600;color:var(--muted);font-size:12px;margin-top:2px}
+.tab.on{border-color:var(--accent);background:var(--accent-light);color:var(--accent-dark)}
+.card{border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:#fff}
+.daily-grid{display:grid;gap:16px}
+#picCanvas{width:100%;max-width:360px;height:auto;border-radius:12px;border:1px solid var(--border);display:block;margin:0 auto}
+label{font-weight:700;color:var(--ink);font-size:14px;display:block;margin:12px 0 5px}
+textarea,input[type=text],input[type=url]{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:15px;color:var(--ink);background:#fff}
+textarea{resize:vertical}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.status{font-size:14px;font-weight:700;color:var(--ok);min-height:22px;margin-top:8px}
+.note{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:13px 15px;font-size:14.5px;margin-top:14px}
+.note b{color:var(--ink)}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.platforms{display:grid;gap:12px;margin-top:14px}
+.platform{border:1px solid var(--border);border-radius:var(--radius);padding:15px;background:#fff}
+.platform h3{font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--accent-light);color:var(--accent-dark);white-space:nowrap}
+.badge.copy{background:#fdf3e3;color:var(--warn)}
+.platform p{font-size:14px;color:var(--muted);margin:5px 0 10px}
+.saved{font-size:13.5px;word-break:break-all;margin-top:8px}
+.saved a{font-weight:700}
+.link-row{display:flex;gap:8px;margin-top:10px}
+.link-row input{flex:1;min-width:0}
+.rules{display:grid;gap:10px}
+.rules li{margin-left:20px}
+.video-grid{display:grid;gap:16px}
+#vidCanvas{width:100%;max-width:250px;aspect-ratio:9/16;height:auto;border-radius:12px;border:1px solid var(--border);display:block;margin:0 auto;background:#101c2c}
+#vidPreview{width:100%;max-width:250px;border-radius:12px;display:none;margin:12px auto 0}
+input[type=file]{width:100%;padding:10px;border:1px dashed var(--border);border-radius:10px;font-family:inherit;font-size:14px;background:var(--soft)}
+.check{display:flex;gap:9px;align-items:flex-start;font-weight:600;color:var(--body);margin-top:14px}
+.check input{margin-top:4px;width:18px;height:18px;flex-shrink:0}
+footer.site{border-top:1px solid var(--border);background:var(--soft);padding:30px 16px}
+.foot{max-width:980px;margin:0 auto;display:grid;gap:18px;font-size:14.5px}
+.foot h4{color:var(--ink);margin-bottom:6px}
+.foot a{display:block;padding:2px 0}
+@media(min-width:720px){
+.hero h1{font-size:42px}
+.steps{grid-template-columns:1fr 1fr 1fr}
+.daily-grid{grid-template-columns:380px 1fr}
+.platforms{grid-template-columns:1fr 1fr}
+.video-grid{grid-template-columns:300px 1fr}
+.foot{grid-template-columns:2fr 1fr 1fr}
 }
-function wrap(ctx,text,x,y,maxW,lh){const words=text.split(" ");let line="",yy=y;
- for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t}
- ctx.fillText(line,x,yy);return yy}
-function drawPic(topic,hook){const c=CATS[cat],cv=$("pic"),x=cv.getContext("2d");
- const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,c.color);g.addColorStop(1,c.color2);
- x.fillStyle=g;x.fillRect(0,0,1080,1080);
- x.fillStyle="rgba(255,255,255,.12)";x.beginPath();x.arc(920,150,260,0,7);x.fill();x.beginPath();x.arc(120,960,200,0,7);x.fill();
- x.fillStyle="#fbbf24";x.font="bold 44px Arial";x.fillText(c.name.toUpperCase(),70,110);
- x.fillStyle="#fff";x.font="bold 92px Arial";let y=wrap(x,topic,70,300,940,105);
- x.font="52px Arial";y=wrap(x,hook,70,y+110,940,66);
- x.fillStyle="#fbbf24";x.fillRect(70,880,940,110);
- x.fillStyle="#111";x.font="bold 48px Arial";x.fillText(c.cta,100,952);
- x.fillStyle="#e2e8f0";x.font="36px Arial";x.fillText(c.link.replace("mailto:",""),70,1045);}
-function drawVid(topic,hook){const c=CATS[cat],cv=$("vid"),x=cv.getContext("2d");
- const g=x.createLinearGradient(0,0,540,960);g.addColorStop(0,c.color);g.addColorStop(1,c.color2);
- x.fillStyle=g;x.fillRect(0,0,540,960);
- x.fillStyle="#fbbf24";x.font="bold 30px Arial";x.fillText(c.name.toUpperCase(),40,80);
- x.fillStyle="#fff";x.font="bold 58px Arial";let y=wrap(x,topic,40,220,460,68);
- x.font="36px Arial";y=wrap(x,hook,40,y+80,460,46);
- x.fillStyle="#fbbf24";x.fillRect(40,790,460,80);
- x.fillStyle="#111";x.font="bold 32px Arial";x.fillText(c.cta.slice(0,26),60,842);}
-function shareBtns(title,desc){const c=CATS[cat],u=encodeURIComponent(c.link),t=encodeURIComponent(title),d=encodeURIComponent(desc);
- const btns=[["Pinterest","https://www.pinterest.com/pin/create/button/?url="+u+"&description="+d],
- ["Facebook","https://www.facebook.com/sharer/sharer.php?u="+u+"&quote="+t],
- ["X","https://twitter.com/intent/tweet?text="+t+"&url="+u],
- ["LinkedIn","https://www.linkedin.com/sharing/share-offsite/?url="+u],
- ["WhatsApp","https://wa.me/?text="+d],
- ["Telegram","https://t.me/share/url?url="+u+"&text="+t]];
- $("shareBtns").innerHTML=btns.map(b=>'<a target="_blank" rel="noopener" href="'+b[1]+'"><button>'+b[0]+' Publish</button></a>').join("");}
-function copyText(id){const el=$(id);el.select();navigator.clipboard?.writeText(el.value);
- $("copyMsg").textContent="Copied. Now paste it on the platform.";}
-function downloadPic(){const a=document.createElement("a");a.download=cat+"-post-"+new Date().toISOString().slice(0,10)+".png";a.href=$("pic").toDataURL("image/png");a.click()}
-function newPost(){seed++;post()}
-let audioBuf=null,audioCtx=null;
-function loadAudio(ev){const f=ev.target.files[0];if(!f)return;
- audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
- f.arrayBuffer().then(b=>audioCtx.decodeAudioData(b)).then(buf=>{audioBuf=buf;
-  $("audioMsg").textContent="Audio added: "+f.name+" ("+Math.round(buf.duration)+" second). Ab Create Video dabayein, awaaz sath ayegi.";})
- .catch(()=>{$("audioMsg").textContent="This audio file could not be read. Add an MP3 or WAV file.";audioBuf=null});}
-function makeVideo(){const cv=$("vid"),topic=$("title").value.split(" — ")[0];
- if(!cv.captureStream||typeof MediaRecorder==="undefined"){$("vidMsg").textContent="Video cannot be created in this browser. Open it in Chrome, or post the picture.";return}
- const durMs=audioBuf?Math.ceil(audioBuf.duration*1000):6000;
- const stream=cv.captureStream(30);
- if(audioBuf){const dest=audioCtx.createMediaStreamDestination();
-  const src=audioCtx.createBufferSource();src.buffer=audioBuf;src.connect(dest);
-  dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
-  setTimeout(()=>{try{src.start()}catch(e){}},50);}
- let rec;try{rec=new MediaRecorder(stream,{mimeType:"video/webm"})}catch(e){rec=new MediaRecorder(stream)}
- const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
- rec.onstop=()=>{const blob=new Blob(chunks,{type:"video/webm"});const a=$("vidDl");
-  a.href=URL.createObjectURL(blob);a.download=cat+"-video.webm";a.style.display="inline";
-  $("vidMsg").textContent=audioBuf?"Video is ready with voice. Download it and post it on Facebook or YouTube.":"Video is ready. Download it and post it on Facebook or YouTube, and choose trending music inside the app.";};
- const c=CATS[cat],x=cv.getContext("2d"),t0=performance.now();
- function frame(now){const p=Math.min(1,(now-t0)/durMs);
-  const g=x.createLinearGradient(0,0,540,960);g.addColorStop(0,c.color);g.addColorStop(1,c.color2);
-  x.fillStyle=g;x.fillRect(0,0,540,960);
-  x.fillStyle="rgba(255,255,255,.15)";x.beginPath();x.arc(480,120+p*700,150,0,7);x.fill();
-  x.fillStyle="#fbbf24";x.font="bold 30px Arial";x.fillText(c.name.toUpperCase(),40,80);
-  x.fillStyle="#fff";x.font="bold 58px Arial";let y=wrap(x,topic,40,220,460,68);
-  x.font="36px Arial";y=wrap(x,c.cta,40,y+80,460,46);
-  x.fillStyle="#fbbf24";x.fillRect(40,880,460*p,14);
-  if(p<1)requestAnimationFrame(frame);else rec.stop();}
- rec.start();requestAnimationFrame(frame);$("vidMsg").textContent="Creating video, please wait "+Math.round(durMs/1000)+" seconds...";}
-function accounts(){try{return JSON.parse(localStorage.getItem("efa-studio-accounts")||"{}")}catch(e){return{}}}
-function renderAccounts(){const all=accounts(),mine=all[cat]||{};
- $("accRows").innerHTML=PLATFORMS.map((p,i)=>{
-  const link=mine[p[0]]||"";
-  const pub=p[2]==="share"?"One-click share is above":"Copy and post it";
-  return "<tr><td>"+(i+1)+"</td><td><b>"+p[0]+"</b></td>"+
-  '<td><a target="_blank" rel="noopener" href="'+p[1]+'">Create account</a></td>'+
-  '<td><input data-plat="'+p[0]+'" placeholder="My profile / channel link" value="'+link.replace(/"/g,"&quot;")+'"></td>'+
-  "<td>"+pub+(link?' <a target="_blank" rel="noopener" href="'+link.replace(/"/g,"&quot;")+'">Open my account</a>':"")+"</td></tr>"}).join("");}
-function saveAccounts(){const all=accounts();all[cat]=all[cat]||{};
- document.querySelectorAll("[data-plat]").forEach(inp=>{const v=inp.value.trim();if(v)all[cat][inp.dataset.plat]=v;else delete all[cat][inp.dataset.plat]});
- localStorage.setItem("efa-studio-accounts",JSON.stringify(all));
- $("saveMsg").textContent="Saved, "+Object.keys(all[cat]).length+" accounts added in "+CATS[cat].name+".";renderAccounts();}
-function exportAccounts(){const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([localStorage.getItem("efa-studio-accounts")||"{}"],{type:"application/json"}));
- a.download="studio-accounts-backup.json";a.click()}
-function importAccounts(ev){const f=ev.target.files[0];if(!f)return;f.text().then(t=>{
- JSON.parse(t);localStorage.setItem("efa-studio-accounts",t);renderAccounts();
- $("saveMsg").textContent="Backup restored.";}).catch(()=>{$("saveMsg").textContent="This backup file is not valid."})}
-function setCat(k){cat=k;seed=0;
- $("tabs").innerHTML=Object.keys(CATS).map(x=>'<button class="'+(x===k?"on":"")+'" onclick="setCat(\''+x+'\')">'+CATS[x].name+"</button>").join("");
- $("catTitle").textContent=CATS[k].name;$("catDesc").textContent=CATS[k].desc;
- $("catLink").textContent=CATS[k].link.replace("mailto:","");
- $("todayBadge").textContent="Today: "+new Date().toLocaleDateString("en-GB");
- $("accCat").textContent=CATS[k].name;post();renderAccounts();}
-setCat("home");
-</script></body></html>
+</style>
+</head>
+<body>
+<header class="site"><div class="nav">
+<a class="brand" href="index.html"><span class="logo-mark">&#9889;</span><span>EasyFixAgent</span></a>
+<nav class="links">
+<a href="index.html">Home</a><a href="blog.html">Blog</a><a href="tool.html">Free AI Tool</a><a href="video-studio.html">Video Studio</a><a href="learn-and-earn.html">Learn &amp; Earn</a><a href="studio.html" class="on">Services Studio</a><a href="business-management.html">Business Management</a><a href="kaam-board.html">Workboard</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Login</a>
+</nav></div></header>
+
+<div class="wrap">
+<div class="hero">
+<span class="eyebrow">Work Studio</span>
+<h1>Pick your work. <span class="grad">Post every day.</span></h1>
+<p>Choose one category below. Create your accounts on the platforms listed. Add your account links here. Then post the ready-made post of the day.</p>
+<div class="cta-row">
+<a class="btn btn-primary" href="#categories">Choose a Category</a>
+<a class="btn" href="job.html">Read About the Job</a>
+</div>
+</div>
+
+<section>
+<h2>How this works</h2>
+<p class="sub">Three simple steps. You do the posting yourself. No bots are used here.</p>
+<div class="steps">
+<div class="step"><span class="num">1</span><b>Create your accounts</b>Use the official links on this page. Make one real account per platform. Use your own name and details.</div>
+<div class="step"><span class="num">2</span><b>Add your account link</b>Paste only the link of your profile or page. Never paste a password. We never ask for one.</div>
+<div class="step"><span class="num">3</span><b>Post the daily post</b>Copy the picture and text of the day. Post it on your accounts. Answer customers politely.</div>
+</div>
+</section>
+
+<section id="categories">
+<h2>1. Choose your category</h2>
+<p class="sub">Work in one category first. You can add a second one later.</p>
+<div class="tabs" role="tablist">
+<button type="button" class="tab on" data-cat="home" role="tab">Home Services<small>Repairs and home work</small></button>
+<button type="button" class="tab" data-cat="property" role="tab">Property<small>Houses and sellers</small></button>
+<button type="button" class="tab" data-cat="chemical" role="tab">Chemical<small>Trade and supply</small></button>
+</div>
+<p class="note" id="catNote"></p>
+</section>
+
+<section id="daily">
+<h2>2. Today's post</h2>
+<p class="sub">A new picture and text are ready every day. The date picks the post. You can also ask for another idea.</p>
+<div class="card">
+<div class="daily-grid">
+<div>
+<canvas id="picCanvas" width="1080" height="1080" aria-label="Daily post picture"></canvas>
+<div class="btn-row" style="justify-content:center">
+<button type="button" class="btn btn-small" id="downloadPic">Download Picture</button>
+<button type="button" class="btn btn-small" id="newIdea">Another Idea</button>
+</div>
+</div>
+<div>
+<label for="postTitle">Title</label>
+<textarea id="postTitle" rows="2"></textarea>
+<label for="postDesc">Description</label>
+<textarea id="postDesc" rows="7"></textarea>
+<div class="btn-row">
+<button type="button" class="btn btn-primary btn-small" id="copyAll">Copy Full Post</button>
+<button type="button" class="btn btn-small" id="copyTitle">Copy Title</button>
+<button type="button" class="btn btn-small" id="copyDesc">Copy Description</button>
+</div>
+<p class="status" id="copyStatus" aria-live="polite"></p>
+<label>Share in one click</label>
+<p style="font-size:14px;color:var(--muted)">These open the official share page of each platform. You press Post yourself.</p>
+<div class="share-row" id="shareRow"></div>
+<div class="note"><b>For the other platforms:</b> download the picture. Copy the full post. Open the platform. Paste the text. Attach the picture. Then press Post. That is all.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="platforms">
+<h2>3. Create accounts and add your links</h2>
+<p class="sub" id="platformSub"></p>
+<p class="note"><b>Your links stay on this phone or computer.</b> They are saved in this browser only. Add a link, not a password. Nobody from our team will ever ask for your password.</p>
+<div class="platforms" id="platformList"></div>
+<p class="status" id="linkStatus" aria-live="polite"></p>
+<div class="note" id="joinNote"></div>
+</section>
+
+<section id="video">
+<h2>4. Make a short video</h2>
+<p class="sub">Use the script below. Get a voice recording. Then build the video here in your browser.</p>
+<div class="card">
+<div class="video-grid">
+<div>
+<canvas id="vidCanvas" width="720" height="1280" aria-label="Video preview"></canvas>
+<video id="vidPreview" controls playsinline></video>
+</div>
+<div>
+<label for="scriptText">English voice script</label>
+<textarea id="scriptText" rows="6"></textarea>
+<div class="btn-row">
+<button type="button" class="btn btn-small" id="copyScript">Copy Script</button>
+<button type="button" class="btn btn-small" id="newScript">New Script</button>
+<a class="btn btn-small" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a>
+<button type="button" class="btn btn-small" id="copyGemini">Copy Gemini Prompt</button>
+</div>
+<p style="font-size:14px;color:var(--muted);margin-top:8px">Open Gemini and paste the prompt. Ask it to read the script aloud in voice mode. Or record the script in your own voice. Then upload that audio file below.</p>
+<label for="voiceFile">Voice audio file</label>
+<input type="file" id="voiceFile" accept="audio/*">
+<label for="picFile">Picture for the video (optional)</label>
+<input type="file" id="picFile" accept="image/*">
+<label for="vidTitle">Big text on the video</label>
+<textarea id="vidTitle" rows="2"></textarea>
+<label class="check"><input type="checkbox" id="musicOn" checked><span>Add soft background music tones</span></label>
+<div class="btn-row">
+<button type="button" class="btn btn-primary" id="makeVideo">Make My Video</button>
+<a class="btn" id="downloadVideo" style="display:none" download="easyfix-video.webm">Download Video</a>
+</div>
+<p class="status" id="videoStatus" aria-live="polite"></p>
+<div class="note"><b>Please note:</b> the video is recorded in real time. A 30 second voice file takes about 30 seconds to build. The file you get is WebM. Most platforms accept it. Keep this page open while it builds.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Rules that keep your accounts safe</h2>
+<ul class="rules">
+<li>Make one real account per platform. Use your own details.</li>
+<li>Post by hand. Do not use bots or auto-posting tools.</li>
+<li>Post once a day on each account. Do not spam groups.</li>
+<li>Write only true things. Do not promise prices you cannot keep.</li>
+<li>Never share your password with anyone. Not even with us.</li>
+<li>Follow the rules of each platform. A banned account earns nothing.</li>
+</ul>
+<div class="cta-row" style="justify-content:flex-start;margin-top:18px">
+<a class="btn btn-primary" href="job.html">How the Job and Pay Work</a>
+<a class="btn" href="contact.html">Contact Us</a>
+</div>
+</section>
+</div>
+
+<footer class="site"><div class="foot">
+<div>
+<a class="brand" href="index.html"><span class="logo-mark">&#9889;</span><span>EasyFixAgent</span></a>
+<p>Practical guides and honest reviews of free AI tools. We test everything ourselves.</p>
+</div>
+<div><h4>Explore</h4><a href="index.html">Home</a><a href="studio.html">Services Studio</a><a href="job.html">Work With Us</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+<div><h4>More</h4><a href="blog.html">Blog</a><a href="tool.html">Free AI Tool</a><a href="business-management.html">Business Management</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a></div>
+</div></footer>
+
+<script>
+"use strict";
+var CATS={
+home:{label:"Home Services",site:"https://www.easytofix.homes",siteName:"EasyToFix Homes",colors:["#1d6fe0","#0e7490"],tag:"Home Services",
+note:"Home Services means repair and home work. Think plumbing. Think roofing. Think cleaning and handyman jobs. Your posts bring homeowners to EasyToFix Homes.",
+tags:"#HomeServices #HomeRepair #Handyman #Plumber #Roofing",
+topics:[
+["Need a plumber you can trust?","A small leak today can become a big bill tomorrow.","Tell us the problem. We connect you with local help."],
+["Your roof works hard all year","Loose shingles let water in. Water damages wood and walls.","Get your roof checked before the next storm."],
+["A clean home feels like a new home","Deep cleaning saves your weekend. It also helps your health.","Book a trusted local cleaner near you."],
+["Small repairs should not wait","A loose door or a dripping tap gets worse with time.","One visit can fix the small jobs together."],
+["Hot water gone cold?","No hot water makes every morning hard.","A local pro can check your water heater today."],
+["Paint makes a room new again","Fresh paint lifts the whole house. Good prep makes it last.","Ask for a free painting quote near you."],
+["Blocked drain? Do not force it","Strong chemicals can harm old pipes.","A plumber clears it safely and checks the cause."],
+["Keep your home cool this summer","A weak AC uses more power. It still leaves rooms warm.","Get your AC serviced before the heat peaks."],
+["Gutters protect your walls","Full gutters push water into the roof edge.","Clean gutters save you from costly repairs."],
+["Moving house? Start with help","Heavy lifting hurts backs. It also breaks things.","Local movers make moving day simple."],
+["A safe home starts at the door","Strong locks protect your family and your things.","A local locksmith can help the same day."],
+["Your garden needs care too","Regular trimming keeps plants healthy. It keeps pests away.","Find a local gardener you can rely on."]]},
+property:{label:"Property",site:"https://offermyplace.com",siteName:"OfferMyPlace",colors:["#175cb8","#101c2c"],tag:"Property",
+note:"Property means houses and sellers. Your posts reach people who want to sell a house. They come to OfferMyPlace for a fair cash offer.",
+tags:"#SellMyHouse #CashOffer #RealEstate #HouseForSale",
+topics:[
+["Thinking of selling your house?","You do not need repairs first. You do not need showings.","Ask for a fair cash offer today."],
+["An inherited house can feel heavy","Taxes and repairs add up fast. Distance makes it harder.","We can buy it as it stands."],
+["Behind on payments? You have options","Waiting makes the problem bigger. Talking early helps.","Ask what a cash sale could do for you."],
+["Relocating for work?","A slow sale can hold your move back.","A cash offer lets you plan your dates."],
+["Tired of being a landlord?","Late rent and repairs wear you down.","Sell the rental and move on with peace."],
+["A house that needs work still has value","Old kitchens scare many buyers. They do not scare us.","Get an offer without fixing a thing."],
+["Divorce is hard. Selling should not be","A clear cash offer makes one part simple.","Both sides see the same fair number."],
+["Vacant houses cost money every month","Insurance and taxes do not stop. Vandals notice empty homes.","Turn that cost into cash."],
+["Want to know what your house is worth?","An offer costs you nothing. It binds you to nothing.","See your number and decide in peace."],
+["Selling without agent fees","Fees and closing costs eat your equity.","A direct cash sale keeps more in your pocket."],
+["Fire or water damage? We still buy","Insurance fights take months. Repairs take longer.","Ask for an as-is cash offer."],
+["Downsizing to a smaller home?","Less space means less work. It can also free your cash.","Sell fast and start the next chapter."]]},
+chemical:{label:"Chemical",site:"https://herborganic.store",siteName:"Herb Organic",colors:["#137333","#0e7490"],tag:"Chemical Trade",
+note:"Chemical means trade and supply. Your posts reach buyers and factories. Always share full specs. Never promise stock or price without checking first.",
+tags:"#ChemicalTrade #B2B #SupplyChain #Industrial",
+topics:[
+["Looking for a reliable chemical supplier?","Specs come first in our trade. Clear documents save time.","Send your required specs and quantity."],
+["Amino acids for feed and food use","Consistent quality matters in every batch.","Ask for the spec sheet and packing details."],
+["Bulk supply needs clear terms","Price depends on quantity and delivery port.","Share your target port for a firm quote."],
+["Quality documents build trust","A COA with every lot keeps buyers calm.","We share documents before you commit."],
+["Planning your next container order?","Early planning avoids rush freight costs.","Tell us your timeline and destination."],
+["Sourcing from verified factories","We work with checked producers only.","Your order stays traceable from factory to port."],
+["Need a quote in writing?","Written quotes protect both sides.","Send specs and we reply with clear terms."],
+["Steady supply beats spot buying","Regular orders keep your plant running.","Ask about monthly supply plans."],
+["Packing matters in chemical trade","Good packing prevents loss and damage.","We confirm packing before every shipment."],
+["New buyer? Start with a small order","A trial order proves quality and service.","Grow the volume once trust is built."],
+["Clear communication saves deals","Fast replies keep buyers with you.","Message us and get a straight answer."],
+["Trade with people who answer","No silence. No guessing. Just clear updates.","Send your enquiry today."]]}
+};
+var PLATFORMS=[
+["YouTube","https://accounts.google.com/signup","copy","Post your short video here. Use the daily title."],
+["Facebook","https://www.facebook.com/reg/","share","Make a Page for your work. Post the daily picture."],
+["Pinterest","https://www.pinterest.com/signup/","share","Save the daily picture as a Pin. Add the link."],
+["Quora","https://www.quora.com/","copy","Answer real questions. Help first. Link only when it fits."],
+["Reddit","https://www.reddit.com/register/","share","Join local groups. Read group rules before posting."],
+["Instagram","https://www.instagram.com/accounts/emailsignup/","copy","Post the picture and your video as a Reel."],
+["TikTok","https://www.tiktok.com/signup","copy","Upload your short video. Keep it simple and clear."],
+["X","https://x.com/i/flow/signup","share","Post the title and link. Keep it short."],
+["LinkedIn","https://www.linkedin.com/signup","share","Good for business buyers. Post the full text."],
+["Medium","https://medium.com/m/signin","copy","Turn the daily post into a short story."],
+["Blogger","https://www.blogger.com/","copy","Start a free blog. Post the daily text there."],
+["WordPress","https://wordpress.com/start","copy","Start a free site. Post the daily text there."],
+["Google Business","https://business.google.com/create","copy","List your business on Google. Add weekly posts."],
+["Yelp","https://www.yelp.com/signup","copy","Claim or add your business listing."],
+["Nextdoor","https://nextdoor.com/find-your-neighborhood/","copy","Reach people in your own area. Be a good neighbour."],
+["Thumbtack","https://www.thumbtack.com/pro/","copy","For home service pros. Add your services."],
+["Houzz","https://www.houzz.com/for-pros","copy","For home and property pros. Show your work."],
+["Alignable","https://www.alignable.com/join","copy","Meet other small business owners near you."],
+["Hotfrog","https://www.hotfrog.com/","copy","Add your business to this directory."],
+["Brownbook","https://www.brownbook.net/add-business/","copy","Add your business to this B2B directory."]];
+var state={cat:"home",variant:0,scriptVariant:0};
+function $(id){return document.getElementById(id)}
+function daySeed(){var d=new Date();var start=new Date(d.getFullYear(),0,0);return Math.floor((d-start)/86400000)}
+function topic(){var c=CATS[state.cat];var i=(daySeed()+state.variant)%c.topics.length;return c.topics[i]}
+function fullPost(){return $("postTitle").value+"\n\n"+$("postDesc").value}
+function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
+var words=text.split(/\s+/),lines=[],line="";
+for(var i=0;i<words.length;i++){var test=line?line+" "+words[i]:words[i];
+if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=words[i]}else{line=test}}
+if(line)lines.push(line);
+if(maxLines&&lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].replace(/\s+\S*$/,"")+"..."}
+for(var j=0;j<lines.length;j++){ctx.fillText(lines[j],x,y+j*lineH)}
+return lines.length;
+}
+function drawPicture(){
+var c=CATS[state.cat],t=topic(),cv=$("picCanvas"),ctx=cv.getContext("2d");
+var g=ctx.createLinearGradient(0,0,1080,1080);g.addColorStop(0,c.colors[0]);g.addColorStop(1,c.colors[1]);
+ctx.fillStyle=g;ctx.fillRect(0,0,1080,1080);
+ctx.fillStyle="rgba(255,255,255,.14)";ctx.beginPath();ctx.arc(950,120,260,0,7);ctx.fill();
+ctx.beginPath();ctx.arc(80,1000,200,0,7);ctx.fill();
+ctx.fillStyle="#fff";ctx.textAlign="left";
+ctx.font="800 44px Inter, Arial, sans-serif";ctx.fillText(c.tag.toUpperCase(),80,150);
+ctx.fillRect(80,180,120,10);
+ctx.font="800 92px Inter, Arial, sans-serif";
+var n=wrapText(ctx,t[0],80,330,920,112,5);
+ctx.font="600 46px Inter, Arial, sans-serif";ctx.fillStyle="rgba(255,255,255,.92)";
+wrapText(ctx,t[2],80,330+n*112+70,900,62,3);
+ctx.font="800 46px Inter, Arial, sans-serif";ctx.fillStyle="#fff";
+ctx.fillText(c.site.replace("https://",""),80,990);
+ctx.font="600 36px Inter, Arial, sans-serif";ctx.fillStyle="rgba(255,255,255,.85)";
+ctx.fillText("EasyFix Agent Studio",80,1040);
+}
+function scriptLines(){
+var c=CATS[state.cat],t=topic();
+var openers=["Hello and welcome.","Thanks for stopping by.","Here is something useful for you.","Let us talk for a moment."];
+var o=openers[(daySeed()+state.scriptVariant)%openers.length];
+return [o,t[0],t[1],t[2],"Visit "+c.site.replace("https://","")+" today.","Thank you for watching."];
+}
+function generate(){
+var c=CATS[state.cat],t=topic();
+$("catNote").innerHTML="<b>"+c.label+".</b> "+c.note;
+$("postTitle").value=t[0];
+$("postDesc").value=t[1]+"\n"+t[2]+"\n\nVisit: "+c.site+"\n"+c.tags;
+$("vidTitle").value=t[0];
+$("scriptText").value=scriptLines().join("\n");
+$("platformSub").textContent="These are the platforms for "+c.label+". Create accounts where you qualify. Some are business listings. Some need a real local business.";
+$("joinNote").innerHTML="<b>Ready to join?</b> Save your links above. Then email your saved links to <b>info@easyfixagent.space</b> with the subject <b>Studio Join - "+c.label+"</b>. Send links only. Never send a password.";
+drawPicture();drawVideoFrame(0);buildShare();renderPlatforms();updateSavedCount();
+}
+function buildShare(){
+var c=CATS[state.cat],text=encodeURIComponent(fullPost()),url=encodeURIComponent(c.site),title=encodeURIComponent($("postTitle").value);
+var links=[
+["Facebook","https://www.facebook.com/sharer/sharer.php?u="+url+"&quote="+text],
+["X","https://x.com/intent/post?text="+text],
+["LinkedIn","https://www.linkedin.com/sharing/share-offsite/?url="+url],
+["Pinterest","https://www.pinterest.com/pin/create/button/?url="+url+"&description="+text],
+["Reddit","https://www.reddit.com/submit?title="+title+"&text="+text],
+["WhatsApp","https://wa.me/?text="+text],
+["Telegram","https://t.me/share/url?url="+url+"&text="+text]];
+$("shareRow").innerHTML=links.map(function(l){
+return '<a class="btn btn-small" target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+'</a>'}).join("");
+}
+function loadLinks(){try{return JSON.parse(localStorage.getItem("efa-studio-links-v1")||"{}")}catch(e){return{}}}
+function saveLinks(o){try{localStorage.setItem("efa-studio-links-v1",JSON.stringify(o))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]})}
+function renderPlatforms(){
+var saved=(loadLinks()[state.cat])||{};
+$("platformList").innerHTML=PLATFORMS.map(function(p,i){
+var link=saved[p[0]]||"";
+return '<div class="platform"><h3>'+esc(p[0])+'<span class="badge '+(p[2]==="copy"?"copy":"")+'">'+(p[2]==="share"?"One-click share":"Copy and paste")+'</span></h3>'
++'<p>'+esc(p[3])+'</p>'
++'<a class="btn btn-small" target="_blank" rel="noopener" href="'+p[1]+'">Create Account</a>'
++'<div class="link-row"><input type="url" inputmode="url" placeholder="Paste your '+esc(p[0])+' profile link" id="link-'+i+'" value="'+esc(link)+'">'
++'<button type="button" class="btn btn-small btn-primary" data-save="'+i+'">Save</button></div>'
++(link?'<p class="saved">Saved: <a target="_blank" rel="noopener" href="'+esc(link)+'">'+esc(link)+'</a> &nbsp;<a href="#" data-remove="'+i+'">Remove</a></p>':"")
++'</div>'}).join("");
+var saves=document.querySelectorAll("[data-save]");
+for(var i=0;i<saves.length;i++){saves[i].addEventListener("click",onSave)}
+var rems=document.querySelectorAll("[data-remove]");
+for(var j=0;j<rems.length;j++){rems[j].addEventListener("click",onRemove)}
+}
+function updateSavedCount(){
+var saved=(loadLinks()[state.cat])||{};var n=Object.keys(saved).length;
+$("linkStatus").textContent=n?("You have saved "+n+" of "+PLATFORMS.length+" links for "+CATS[state.cat].label+"."):"";
+}
+function onSave(ev){
+var i=+ev.currentTarget.getAttribute("data-save"),name=PLATFORMS[i][0];
+var val=$("link-"+i).value.trim();
+if(!/^https?:\/\/[^\s]+\.[^\s]+/.test(val)){$("linkStatus").style.color="#b45309";$("linkStatus").textContent="Please paste a full link. It should start with https://";return}
+var all=loadLinks();all[state.cat]=all[state.cat]||{};all[state.cat][name]=val;saveLinks(all);
+$("linkStatus").style.color="#137333";renderPlatforms();updateSavedCount();
+$("linkStatus").textContent=name+" link saved on this device.";
+}
+function onRemove(ev){
+ev.preventDefault();
+var i=+ev.currentTarget.getAttribute("data-remove"),name=PLATFORMS[i][0];
+var all=loadLinks();if(all[state.cat])delete all[state.cat][name];saveLinks(all);
+renderPlatforms();updateSavedCount();
+}
+function copyText(text,statusEl){
+function done(ok){statusEl.style.color=ok?"#137333":"#b45309";
+statusEl.textContent=ok?"Copied. Now paste it where you post.":"Copy did not work here. Press and hold the text to copy it."}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){done(true)},function(){fallback()});
+}else{fallback()}
+function fallback(){
+var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+document.body.removeChild(ta);done(ok);
+}
+}
+var tabs=document.querySelectorAll(".tab");
+for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(ev){
+for(var k=0;k<tabs.length;k++)tabs[k].classList.remove("on");
+ev.currentTarget.classList.add("on");
+state.cat=ev.currentTarget.getAttribute("data-cat");state.variant=0;state.scriptVariant=0;
+$("copyStatus").textContent="";generate();
+})}
+$("newIdea").addEventListener("click",function(){state.variant++;generate()});
+$("copyAll").addEventListener("click",function(){copyText(fullPost(),$("copyStatus"))});
+$("copyTitle").addEventListener("click",function(){copyText($("postTitle").value,$("copyStatus"))});
+$("copyDesc").addEventListener("click",function(){copyText($("postDesc").value,$("copyStatus"))});
+$("postTitle").addEventListener("input",buildShare);
+$("postDesc").addEventListener("input",buildShare);
+$("downloadPic").addEventListener("click",function(){
+var a=document.createElement("a");a.download="daily-post-"+state.cat+".png";
+a.href=$("picCanvas").toDataURL("image/png");a.click();
+$("copyStatus").style.color="#137333";$("copyStatus").textContent="Picture downloaded.";
+});
+$("copyScript").addEventListener("click",function(){copyText($("scriptText").value,$("videoStatus"))});
+$("newScript").addEventListener("click",function(){state.scriptVariant++;$("scriptText").value=scriptLines().join("\n")});
+$("copyGemini").addEventListener("click",function(){
+var prompt="Please read this script aloud in a clear and friendly English voice. Read it slowly. Pause a little between lines.\n\n"+$("scriptText").value;
+copyText(prompt,$("videoStatus"));
+});
+var vidImage=null;
+$("picFile").addEventListener("change",function(ev){
+var f=ev.target.files[0];if(!f)return;
+var img=new Image();img.onload=function(){vidImage=img;drawVideoFrame(0)};
+img.src=URL.createObjectURL(f);
+});
+function drawVideoFrame(progress){
+var c=CATS[state.cat],cv=$("vidCanvas"),ctx=cv.getContext("2d");
+if(vidImage){
+var s=Math.max(720/vidImage.width,1280/vidImage.height);
+var w=vidImage.width*s,h=vidImage.height*s;
+ctx.drawImage(vidImage,(720-w)/2,(1280-h)/2,w,h);
+ctx.fillStyle="rgba(16,28,44,.55)";ctx.fillRect(0,0,720,1280);
+}else{
+var g=ctx.createLinearGradient(0,0,720,1280);g.addColorStop(0,c.colors[0]);g.addColorStop(1,c.colors[1]);
+ctx.fillStyle=g;ctx.fillRect(0,0,720,1280);
+ctx.fillStyle="rgba(255,255,255,.14)";ctx.beginPath();ctx.arc(640,140,190,0,7);ctx.fill();
+}
+ctx.textAlign="center";ctx.fillStyle="#fff";
+ctx.font="800 40px Inter, Arial, sans-serif";ctx.fillText(c.tag.toUpperCase(),360,150);
+ctx.font="800 76px Inter, Arial, sans-serif";
+var title=$("vidTitle").value||topic()[0];
+var n=wrapText(ctx,title,360,330,620,92,5);
+var lines=$("scriptText").value.split(/\n+/).filter(function(x){return x.trim()});
+var idx=lines.length?Math.min(lines.length-1,Math.floor(progress*lines.length)):0;
+ctx.font="700 46px Inter, Arial, sans-serif";ctx.fillStyle="rgba(255,255,255,.95)";
+if(lines.length)wrapText(ctx,lines[idx],360,330+n*92+110,620,58,4);
+ctx.font="800 42px Inter, Arial, sans-serif";ctx.fillStyle="#fff";
+ctx.fillText(c.site.replace("https://",""),360,1160);
+ctx.fillStyle="rgba(255,255,255,.35)";ctx.fillRect(60,1210,600,12);
+ctx.fillStyle="#fff";ctx.fillRect(60,1210,600*Math.max(0,Math.min(1,progress)),12);
+}
+$("vidTitle").addEventListener("input",function(){drawVideoFrame(0)});
+$("scriptText").addEventListener("input",function(){drawVideoFrame(0)});
+$("makeVideo").addEventListener("click",function(){
+var status=$("videoStatus");status.style.color="#137333";
+var file=$("voiceFile").files[0];
+if(!file){status.style.color="#b45309";status.textContent="Please add your voice audio file first.";return}
+if(!window.MediaRecorder||!$("vidCanvas").captureStream){status.style.color="#b45309";status.textContent="This browser cannot record video. Please try Chrome.";return}
+var audio=new Audio();audio.src=URL.createObjectURL(file);
+audio.addEventListener("loadedmetadata",function(){
+var dur=audio.duration;
+if(!isFinite(dur)||dur<=0){status.style.color="#b45309";status.textContent="We could not read that audio file. Please try another one.";return}
+if(dur>120){status.style.color="#b45309";status.textContent="Please use a voice file under 2 minutes.";return}
+startRecording(audio,dur);
+});
+audio.addEventListener("error",function(){status.style.color="#b45309";status.textContent="That audio file could not be opened."});
+});
+function startRecording(audio,dur){
+var status=$("videoStatus"),btn=$("makeVideo");
+btn.disabled=true;$("downloadVideo").style.display="none";$("vidPreview").style.display="none";
+var AC=window.AudioContext||window.webkitAudioContext;
+var actx=new AC();var dest=actx.createMediaStreamDestination();
+var src=actx.createMediaElementSource(audio);src.connect(dest);src.connect(actx.destination);
+var musicNodes=[];
+if($("musicOn").checked){
+var gain=actx.createGain();gain.gain.value=0.025;gain.connect(dest);
+var notes=[261.63,329.63,392.0,523.25];
+for(var i=0;i<notes.length;i++){
+var osc=actx.createOscillator();osc.type="sine";osc.frequency.value=notes[i];
+osc.connect(gain);osc.start();musicNodes.push(osc);
+}
+}
+var stream=$("vidCanvas").captureStream(30);
+dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
+var mimes=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+var mime="";for(var m=0;m<mimes.length;m++){if(MediaRecorder.isTypeSupported(mimes[m])){mime=mimes[m];break}}
+var rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+var chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+rec.onstop=function(){
+musicNodes.forEach(function(o){try{o.stop()}catch(e){}});
+actx.close();
+var blob=new Blob(chunks,{type:"video/webm"});var url=URL.createObjectURL(blob);
+var dl=$("downloadVideo");dl.href=url;dl.style.display="inline-block";
+var pv=$("vidPreview");pv.src=url;pv.style.display="block";
+btn.disabled=false;drawVideoFrame(1);
+status.style.color="#137333";status.textContent="Your video is ready. Download it below.";
+};
+status.textContent="Building your video now. Please keep this page open.";
+rec.start(250);
+actx.resume();audio.play();
+var t0=performance.now();
+function frame(){
+var p=(performance.now()-t0)/1000/dur;
+drawVideoFrame(Math.min(1,p));
+status.textContent="Building your video. "+Math.min(100,Math.round(p*100))+" percent done.";
+if(p<1&&!audio.ended){requestAnimationFrame(frame)}
+else{setTimeout(function(){if(rec.state!=="inactive")rec.stop()},300)}
+}
+requestAnimationFrame(frame);
+audio.addEventListener("ended",function(){setTimeout(function(){if(rec.state!=="inactive")rec.stop()},300)});
+}
+generate();
+</script>
+</body>
+</html>
