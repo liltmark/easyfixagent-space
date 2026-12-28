@@ -7,34 +7,34 @@
 
 :root {
   --bg: #ffffff;
-  --bg-soft: #fff7fa;
+  --bg-soft: #f6f8fa;
   --surface: #ffffff;
-  --surface-glass: #fff7fa;
-  --ink: #4a2436;
+  --surface-glass: #f8fafc;
+  --ink: #0a0a0a;
   --body: #3d4f68;
   --muted: #66788f;
   --faint: #93a3ba;
-  --accent: #d6336c;
-  --accent-2: #9c4a6d;
-  --accent-3: #d6336c;
-  --accent-dark: #b02a5a;
-  --accent-light: #fdeef4;
-  --gold: #e75480;
-  --navy: #4a2436;
-  --border: #f3d3e0;
-  --border-neon: #f2a7c3;
+  --accent: #9a7209;
+  --accent-2: #6b5310;
+  --accent-3: #9a7209;
+  --accent-dark: #7a5a06;
+  --accent-light: #f7ecd2;
+  --gold: #c9a227;
+  --navy: #0a0a0a;
+  --border: #e3eaf3;
+  --border-neon: #e3cf9a;
   --radius: 14px;
-  --shadow-sm: 0 1px 3px rgba(122, 46, 77, .06);
-  --shadow-md: 0 6px 18px rgba(122, 46, 77, .08);
-  --shadow-lg: 0 14px 34px rgba(122, 46, 77, .11);
-  --glow: 0 0 0 4px rgba(214, 51, 108, .14);
+  --shadow-sm: 0 1px 3px rgba(10, 10, 10, .06);
+  --shadow-md: 0 6px 18px rgba(10, 10, 10, .08);
+  --shadow-lg: 0 14px 34px rgba(10, 10, 10, .11);
+  --glow: 0 0 0 4px rgba(154, 114, 9, .14);
   --card: #ffffff;
-  --line: #f3d3e0;
+  --line: #e3eaf3;
   --ink-2: #66788f;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-::selection { background: #fde3ee; color: var(--ink); }
+::selection { background: #f0e2bd; color: var(--ink); }
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--body);
