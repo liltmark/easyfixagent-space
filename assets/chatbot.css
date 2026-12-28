@@ -26,13 +26,13 @@
 .ef-chat-head span { font-size: 12px; opacity: .85; }
 .ef-chat-head .x { margin-left: auto; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; opacity: .8; }
 .ef-chat-head .x:hover { opacity: 1; }
-.ef-chat-msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
+.ef-chat-msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #fff7fa; }
 .ef-msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.55; }
 .ef-msg.bot { background: #fff; border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; }
 .ef-msg.user { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
 .ef-msg a { color: #4f46e5; font-weight: 600; }
 .ef-msg.user a { color: #fff; }
-.ef-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 10px; background: #f8fafc; }
+.ef-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 10px; background: #fff7fa; }
 .ef-chip {
   background: #eef2ff; border: 1px solid #c7d2fe; color: #4338ca; font-size: 13px; font-weight: 600;
   padding: 7px 13px; border-radius: 999px; cursor: pointer; transition: background .15s;
