@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://easyfixagent.space/zarbeel/sitemap.xml
