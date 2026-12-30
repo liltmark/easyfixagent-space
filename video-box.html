@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Box | EasyFix Agent</title>
+<meta name="description" content="Upload your daily video here. Your video goes into the owner box.">
+<link rel="canonical" href="https://easyfixagent.space/video-box.html">
+<style>
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:#3d4f68;background:#f6f8fa;margin:0;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 56px}
+h1{color:#101c2c;font-size:32px;margin:10px 0}
+.card{background:#fff;border:1px solid #e3eaf3;border-radius:14px;padding:18px;margin:16px 0}
+label{font-weight:700;color:#101c2c;display:block;margin:12px 0 5px;font-size:14px}
+input,select{width:100%;padding:11px;border:1px solid #e3eaf3;border-radius:10px;font:inherit;box-sizing:border-box}
+button{background:#1d6fe0;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;font:inherit;margin-top:12px}
+button.ghost{background:#fff;color:#101c2c;border:1px solid #e3eaf3}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #e3eaf3;text-align:left}
+.ok{color:#137333;font-weight:700}.err{color:#b45309;font-weight:700}
+a{color:#1d6fe0;font-weight:700}
+</style></head><body><div class="wrap">
+<p><a href="studio.html">&larr; Back to Studio</a></p>
+<h1>Video Box</h1>
+<p>Upload your daily video here, inside EasyFix Agent. Your video goes into the owner box and stays saved here. Ready videos given to you will also appear below.</p>
+<p><b>To use these videos: 70% of the earning is yours, 30% goes to this platform.</b></p>
+
+<div class="card" id="loginCard">
+<h2>Log in</h2>
+<label>Your Login ID</label><input id="login" autocomplete="username" placeholder="e.g. zee">
+<label>Password</label><input id="pass" type="password" autocomplete="current-password">
+<button id="loginBtn">Log in</button><p id="loginMsg"></p>
+</div>
+
+<div class="card" id="boxCard" style="display:none">
+<p id="who"></p>
+<h2>Upload your daily video</h2>
+<label>Video title</label><input id="title" placeholder="Video title">
+<label>Topic</label>
+<select id="topic"><option>Bathroom</option><option>Windows</option><option>Roofing</option><option>HVAC</option><option>Home Insurance</option><option>Property</option></select>
+<label>Your link for description</label><input id="link" placeholder="https://...">
+<label>Video file (max 25 MB)</label><input id="file" type="file" accept="video/*">
+<button id="uploadBtn">Upload Video</button>
+<button class="ghost" id="logoutBtn">Log out</button>
+<p id="msg"></p>
+<h2>Videos in the box</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>From</th><th>Title</th><th>Topic</th><th>Size</th><th>Given To</th><th>Video</th><th id="giveHead" style="display:none">Give To (Login ID)</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+</div>
+<script>
+"use strict";
+var API="https://admin.fixproslist.com";
+var token=localStorage.getItem("efa-vb-token")||"";
+var me=null;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function headers(json){var h={};if(token)h.Authorization="Bearer "+token;if(json)h["Content-Type"]="application/json";return h}
+async function load(){
+ if(!token)return;
+ var r=await fetch(API+"/api/me",{headers:headers()});
+ if(!r.ok){token="";localStorage.removeItem("efa-vb-token");return}
+ me=await r.json();
+ $("loginCard").style.display="none";$("boxCard").style.display="block";
+ $("who").textContent="Logged in as "+me.user.name+" ("+me.user.login+")";
+ var owner=me.user.role==="owner";
+ $("giveHead").style.display=owner?"":"none";
+ var vids=me.videos||[];
+ $("rows").innerHTML=vids.length?vids.map(function(v){
+  return "<tr><td>"+esc(String(v.created_at).slice(0,10))+"</td><td>"+esc(v.member_login)+"</td><td>"+esc(v.title)+"</td><td>"+esc(v.topic)+"</td><td>"+(v.size/1048576).toFixed(1)+" MB</td><td>"+esc(v.assigned_to||"-")+"</td>"
+  +'<td><button data-dl="'+v.id+'">Download</button></td>'
+  +(owner?'<td><input id="give'+v.id+'" placeholder="login id" style="width:110px"> <button data-give="'+v.id+'">Give</button></td>':"")
+  +"</tr>"}).join(""):'<tr><td colspan="8">No videos in the box yet.</td></tr>';
+ document.querySelectorAll("[data-dl]").forEach(function(b){b.onclick=function(){download(b.getAttribute("data-dl"))}});
+ document.querySelectorAll("[data-give]").forEach(function(b){b.onclick=function(){give(b.getAttribute("data-give"))}});
+}
+async function download(id){
+ var r=await fetch(API+"/api/video-box/download?id="+id,{headers:headers()});
+ if(!r.ok){$("msg").className="err";$("msg").textContent="Download failed";return}
+ var blob=await r.blob();var a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="video-"+id+".mp4";a.click();
+}
+async function give(id){
+ var r=await fetch(API+"/api/video-box/assign",{method:"POST",headers:headers(true),body:JSON.stringify({id:+id,assigned_to:$("give"+id).value})});
+ $("msg").className=r.ok?"ok":"err";$("msg").textContent=r.ok?"Video given.":"Give failed";
+ if(r.ok)load();
+}
+$("loginBtn").onclick=async function(){
+ var r=await fetch(API+"/api/login",{method:"POST",headers:headers(true),body:JSON.stringify({login:$("login").value,password:$("pass").value})});
+ var d=await r.json().catch(function(){return{}});
+ if(!r.ok||!d.token){$("loginMsg").className="err";$("loginMsg").textContent=d.error||"Login failed";return}
+ token=d.token;localStorage.setItem("efa-vb-token",token);load();
+};
+$("logoutBtn").onclick=function(){token="";localStorage.removeItem("efa-vb-token");location.reload()};
+$("uploadBtn").onclick=async function(){
+ var f=$("file").files[0];
+ if(!f){$("msg").className="err";$("msg").textContent="Choose a video file first";return}
+ if(f.size>25*1048576){$("msg").className="err";$("msg").textContent="Video is too big. Keep it under 25 MB";return}
+ $("msg").className="";$("msg").textContent="Uploading...";
+ var fd=new FormData();fd.append("file",f);fd.append("title",$("title").value);fd.append("topic",$("topic").value);fd.append("description_link",$("link").value);
+ var r=await fetch(API+"/api/video-box/upload",{method:"POST",headers:headers(),body:fd});
+ var d=await r.json().catch(function(){return{}});
+ $("msg").className=r.ok?"ok":"err";$("msg").textContent=r.ok?"Video uploaded to the box. It is saved.":(d.error||"Upload failed");
+ if(r.ok)load();
+};
+load();
+</script></body></html>
